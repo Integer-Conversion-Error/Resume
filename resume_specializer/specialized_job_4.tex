@@ -1,0 +1,150 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.5in]{geometry}
+\usepackage{setspace}
+\usepackage{array}
+\usepackage{hyperref}
+\usepackage{paralist}
+\usepackage{titlesec}
+
+% Reduce spacing around section titles
+\titlespacing*{\section}{0pt}{1.5ex plus 1ex minus .2ex}{1.0ex plus .2ex}
+
+\renewcommand{\baselinestretch}{1.1}
+
+\begin{document}
+
+%==================== HEADER ====================%
+\begin{center}
+    {\Huge \textbf{Esad Kaya}}\\
+    \vspace{5pt}
+    Ottawa, ON \\
+    \texttt{ekaya064@uottawa.ca} \quad | \quad (613)-261-3853 \quad | \quad
+    \href{https://www.linkedin.com/in/esad-kaya-28b400215/}{LinkedIn Profile} \quad | \quad
+    \href{https://github.com/Integer-Conversion-Error}{GitHub Profile}
+\end{center}
+
+\hrule
+\vspace{-0.4em}
+
+%==================== EDUCATION ====================%
+\section*{Education}
+\noindent\textbf{Honours Bachelor of Science in Computer Science (Co-op)} \hfill \textit{Sept 2022 -- Dec 2026} \\
+\textit{University of Ottawa, Ottawa, ON} \\
+
+\noindent\textbf{Awards \& Achievements:}
+\begin{small}
+\begin{compactitem}
+    \item \textbf{Winner of Hack The Hill II: Ross Video FPGA Challenge (2024):} Recognized for excellence in hardware/logic design.
+    \item Admission Scholarship by University of Ottawa (90--95\% admission average).
+    \item 1st Place in Region by University of British Columbia Michael Smith Physics Olympics (2021).
+\end{compactitem}
+\end{small}
+
+\noindent\textbf{Relevant Coursework:}
+\begin{small}Computer Architecture, Operating Systems, Advanced C++ Programming, Design and Analysis of Algorithms, Data Structures, Software Quality Assurance, Databases.
+\end{small}
+
+%==================== TECHNICAL SKILLS ====================%
+\section*{Technical Skills}
+\begin{small}
+\begin{compactitem}
+    \item \textbf{Languages:} \textbf{C, C++}, \textbf{Python}, Rust, Go, Bash/Shell Scripting, SQL, JavaScript/TypeScript.
+    \item \textbf{Embedded \& Hardware:} ESP32, Orange Pi (RK3588S), FPGA (Quartus), Arduino, Sensors (mmWave, GPS, Accelerometer), UART/I2C, PCB Design (KiCAD), CAD (SolidWorks).
+    \item \textbf{Systems \& Tools:} \textbf{Linux} (Ubuntu/Debian), \textbf{Git/GitHub}, \textbf{Makefiles}, Docker, GDB, Multithreading/Multiprocessing, CI/CD Concepts.
+    \item \textbf{Libraries \& Frameworks:} NumPy, Pandas, Matplotlib, PyQt, OpenCV, TensorFlow, ONNX Runtime, Flask, React.
+    \item \textbf{Methodologies:} Agile Development, Root Cause Analysis, Unit Testing, System Architecture Design.
+\end{compactitem}
+\end{small}
+
+%==================== EXPERIENCE ====================%
+\section*{Relevant Experience}
+\begin{small}
+\noindent\textbf{Support Engineer Intern} \hfill \textit{Sept 2025 -- Dec 2025} \\
+\textit{Solace, Canada}
+\begin{compactitem}
+    \item Diagnosed and resolved complex technical issues for Solace PubSub+ products, performing root cause analysis on software and network configurations.
+    \item Collaborated with internal engineering teams to escalate bugs and drive resolution, utilizing issue tracking workflows.
+    \item Authored technical knowledge base articles to document debugging steps and solutions for future reference.
+\end{compactitem}
+
+\noindent\textbf{Software Developer Intern} \hfill \textit{Jan 2025 -- April 2025} \\
+\textit{Communications Research Center, Canada}
+\begin{compactitem}
+    \item Developed cross-platform \textbf{GUI utilities} and research tools using \textbf{Python (PyQt)}, significantly enhancing researcher workflow efficiency.
+    \item Optimized data processing pipelines using \textbf{Python parallelization} (multiprocessing), reducing execution time for large datasets.
+    \item Created automated scripts for environment setup and testing, reducing system startup time by \textbf{95\%}.
+    \item Generated technical data visualizations using \textbf{Matplotlib} to support research findings and reporting.
+\end{compactitem}
+
+\noindent\textbf{Student Junior Business Analyst} \hfill \textit{May 2024 -- Aug 2024} \\
+\textit{HR -- Infrastructure Canada, Ottawa, ON}
+\begin{compactitem}
+    \item Built and optimized data pipelines by standardizing formats and handling missing data, improving report generation speed.
+    \item Prototyped and designed interactive dashboards using Power BI and DAX to visualize complex datasets for senior management.
+    \item Ensured data consistency by performing rigorous cleaning and transformation on large datasets.
+\end{compactitem}
+
+\noindent\textbf{Technical Support Officer} \hfill \textit{Jan 2020 -- Present} \\
+\textit{Raindrop Janitorial Services Corp., Ottawa, ON}
+\begin{compactitem}
+    \item Resolved hardware, software, and network infrastructure issues, ensuring uninterrupted business operations.
+    \item Developing a new internal Workforce Management system using \textbf{Node.js} and \textbf{React}, optimizing scheduling logic.
+    \item Managed IT assets and performed system troubleshooting for head office equipment.
+\end{compactitem}
+\end{small}
+
+%==================== PROJECTS ====================%
+\section*{Projects}
+\begin{small}
+
+\noindent\textbf{Parkopticon: Smart Parking \& Edge AI Sentinel} \hfill \textit{GitHub: \href{https://github.com/Integer-Conversion-Error/parkopticon}{Integer-Conversion-Error/parkopticon}}
+\begin{compactitem}
+    \item Designed a distributed \textbf{Edge AI} system using \textbf{Orange Pi 5} and \textbf{ESP32} nodes for real-time vehicle security.
+    \item Implemented low-power \textbf{Computer Vision} pipelines (YOLOv8/NanoDet) processing mmWave radar and camera feeds.
+    \item Engineered the system for efficiency, achieving \textless 50Wh overnight power consumption through hardware optimization.
+    \item Developed firmware logic for sensor integration and data transmission across a distributed IoT mesh.
+\end{compactitem}
+
+\noindent\textbf{Put It Down: AI Focus \& Distraction Monitor} \hfill \textit{GitHub: \href{https://github.com/Integer-Conversion-Error/put-it-down}{Integer-Conversion-Error/put-it-down}}
+\begin{compactitem}
+    \item Developed a desktop application combining \textbf{Computer Vision} (MediaPipe) and \textbf{OS-level monitoring} to quantify user focus.
+    \item Utilized \textbf{Python multithreading} to maintain high GUI frame rates (Tkinter) while simultaneously tracking background window activity and gaze direction.
+    \item Implemented vector math algorithms for real-time head pose estimation to detect user distractions.
+\end{compactitem}
+
+\noindent\textbf{Raindropticon: Workforce Management System} \hfill \textit{(Private Production-Grade Project)}
+\begin{compactitem}
+    \item Engineered a \textbf{geospatial engine} using \textbf{PostGIS} for sub-meter accurate geofence validation.
+    \item Designed a modular architecture using Domain-Driven Design, ensuring scalability and maintainability.
+    \item Built a cross-platform mobile app with \textbf{offline resilience} and battery-aware background tracking native modules.
+\end{compactitem}
+
+\noindent\textbf{Notesplicer: Note Summarization and RAG System} \hfill \textit{GitHub: \href{https://github.com/Integer-Conversion-Error/Note-Splicer}{Integer-Conversion-Error/Note-Splicer}}
+\begin{compactitem}
+    \item Built a persistent vector database (ChromaDB) for efficient semantic search and information retrieval.
+    \item Implemented Retrieval-Augmented Generation (RAG) with Gemini models to process unstructured text data.
+    \item Utilized LoRA fine-tuning to enhance model performance on domain-specific content.
+\end{compactitem}
+
+\noindent\textbf{Hugging-Stocks: Stock Market Analysis Tools} \hfill \textit{GitHub: \href{https://github.com/Integer-Conversion-Error/Hugging-Stocks}{Integer-Conversion-Error/Hugging-Stocks}}
+\begin{compactitem}
+    \item Developed Python tools applying \textbf{Machine Learning} for time-series analysis and market pattern recognition.
+    \item Implemented Hidden Markov Models (HMMs) to identify market states from historical data.
+    \item Integrated external data sources via APIs for sentiment analysis on financial news.
+\end{compactitem}
+
+\end{small}
+
+%==================== TRANSFERABLE SKILLS ====================%
+\section*{Transferable \& Soft Skills}
+\begin{small}
+\begin{compactitem}
+    \item \textbf{Curiosity \& Drive:} Self-taught in embedded systems and FPGA design through hobbyist tinkering.
+    \item \textbf{Problem Solving:} Analytical approach to debugging complex hardware/software integration issues.
+    \item \textbf{Communication:} Experience translating technical solutions for diverse audiences (Support Engineer role).
+    \item \textbf{Languages:} Native English and Turkish; intermediate French; elementary Russian.
+\end{compactitem}
+\end{small}
+\vfill
+
+\end{document}

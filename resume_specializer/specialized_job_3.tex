@@ -1,0 +1,118 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.5in]{geometry}
+\usepackage{setspace}
+\usepackage{array}
+\usepackage{hyperref}
+\usepackage{paralist}
+\usepackage{titlesec}
+\usepackage{enumitem} % Better list control
+
+% Tighten section spacing
+\titlespacing*{\section}{0pt}{1.0ex plus 1ex minus .2ex}{0.5ex plus .2ex}
+
+% Global list settings to save space
+\setlist[itemize]{noitemsep, topsep=0pt, parsep=0pt, partopsep=0pt, leftmargin=*}
+
+\renewcommand{\baselinestretch}{1.0}
+
+\begin{document}
+
+%==================== HEADER ====================%
+\begin{center}
+    {\Huge \textbf{Esad Kaya}}\\
+    \vspace{3pt}
+    Ottawa, ON \\
+    \texttt{ekaya064@uottawa.ca} \quad | \quad (613)-261-3853 \quad | \quad
+    \href{https://www.linkedin.com/in/esad-kaya-28b400215/}{LinkedIn Profile} \quad | \quad
+    \href{https://github.com/Integer-Conversion-Error}{GitHub Profile}
+\end{center}
+
+\hrule
+\vspace{-0.5em}
+
+%==================== EDUCATION ====================%
+\section*{Education}
+\noindent\textbf{Honours Bachelor of Science in Computer Science (Co-op)} \hfill \textit{Sept 2022 -- Dec 2026} \\
+\textit{University of Ottawa, Ottawa, ON} \\
+\textbf{Awards:} Hack The Hill II FPGA Challenge Winner (2024), Admission Scholarship (90--95\% avg). \\
+\textbf{Relevant Coursework:} Operating Systems, Computer Architecture, Advanced C++, Data Structures \& Algorithms, Databases, Software Quality Assurance, Design \& Analysis of Algorithms.
+
+%==================== TECHNICAL SKILLS ====================%
+\section*{Technical Skills}
+\begin{small}
+\begin{itemize}
+    \item \textbf{Languages:} C/C++, Python, Go, Java, Rust, SQL, TypeScript/JavaScript, PHP, Lisp (Racket).
+    \item \textbf{Cloud \& DevOps:} AWS (EC2), Docker, Linux (Ubuntu/Debian), Git/GitHub, CI/CD, Cloudflare, Firebase.
+    \item \textbf{Systems \& Security:} Network Security Basics, Distributed Systems, Multithreading, Parallelization, Edge AI.
+    \item \textbf{Libraries/Frameworks:} NumPy, Pandas, TensorFlow, ONNX Runtime, OpenCV, React, Node.js, NestJS, PostGIS.
+    \item \textbf{Hardware:} FPGA (Quartus), ESP32, Embedded Systems, Sensors (mmWave), PCB Design.
+\end{itemize}
+\end{small}
+
+%==================== EXPERIENCE ====================%
+\section*{Relevant Experience}
+\begin{small}
+\noindent\textbf{Support Engineer Intern} \hfill \textit{Sept 2025 -- Dec 2025} \\
+\textit{Solace, Canada}
+\begin{itemize}
+    \item Diagnosed complex distributed system issues for \textbf{Solace PubSub+} event brokers, gaining deep insight into enterprise messaging middleware used in cloud environments.
+    \item Developed technical solutions for high-throughput network environments, ensuring stability for enterprise clients.
+    \item Authored technical documentation to accelerate incident response times for internal engineering teams.
+\end{itemize}
+
+\vspace{3pt}
+
+\noindent\textbf{Software Developer Intern} \hfill \textit{Jan 2025 -- April 2025} \\
+\textit{Communications Research Center, Canada}
+\begin{itemize}
+    \item Engineered high-performance research tools using \textbf{Python} and \textbf{PyQt}, optimizing workflows for R\&D teams.
+    \item Optimized data processing pipelines using \textbf{parallelization} and \textbf{multiprocessing}, significantly reducing execution time for large datasets.
+    \item Implemented automated script generation logic, reducing environment setup time by \textbf{98\%} and improving developer productivity.
+    \item Visualized complex signal data using \textbf{Matplotlib} to support technical reporting and analysis.
+\end{itemize}
+
+\vspace{3pt}
+
+\noindent\textbf{Technical Support Officer \& Full Stack Developer} \hfill \textit{Jan 2020 -- Present} \\
+\textit{Raindrop Janitorial Services Corp., Ottawa, ON}
+\begin{itemize}
+    \item Architecting an internal Workforce Management (WFM) system using \textbf{React} and \textbf{Node.js} to optimize scheduling.
+    \item Developed and maintain the company's web presence using \textbf{PHP} and \textbf{JavaScript}, ensuring high availability.
+\end{itemize}
+\end{small}
+
+%==================== PROJECTS ====================%
+\section*{Projects}
+\begin{small}
+
+\noindent\textbf{Raindropticon: Distributed Workforce Management System} \hfill \textit{NestJS, React, PostGIS, Docker}
+\begin{itemize}
+    \item Engineered a production-grade full-stack solution for managing distributed workforces, utilizing \textbf{Domain-Driven Design}.
+    \item Built a \textbf{geospatial engine} with \textbf{PostGIS} for sub-meter accurate geofence validation to prevent fraudulent activity.
+    \item Designed a modular backend architecture with \textbf{strict typing (GraphQL)} to ensure scalability and maintainability.
+    \item Implemented \textbf{offline resilience} and battery-aware background tracking modules for the mobile client.
+\end{itemize}
+
+\vspace{3pt}
+
+\noindent\textbf{Parkopticon: Edge AI Security Sentinel} \hfill \textit{Python, C++, OpenCV, Embedded Systems}
+\begin{itemize}
+    \item Designed a distributed \textbf{Edge AI} security system using \textbf{Orange Pi 5} and \textbf{ESP32} nodes for real-time vehicle monitoring.
+    \item Implemented low-latency \textbf{computer vision pipelines} (YOLOv8/NanoDet) processing mmWave radar and camera feeds.
+    \item Optimized inference for edge devices using \textbf{ONNX Runtime}, achieving real-time detection with minimal power draw.
+    \item Engineered a robust IoT mesh network for 360$^{\circ}$ security coverage with \textless 50Wh overnight power consumption.
+\end{itemize}
+
+\vspace{3pt}
+
+\noindent\textbf{Notesplicer: AI-Powered RAG Knowledge Base} \hfill \textit{Python, Gemini AI, Vector DB}
+\begin{itemize}
+    \item Developed a \textbf{Retrieval-Augmented Generation (RAG)} system to transform unstructured notes into a queryable knowledge base.
+    \item Integrated \textbf{ChromaDB} for efficient vector storage and semantic search of large text datasets.
+    \item Utilized Generative AI (Gemini) to synthesize coherent answers from retrieved context, enhancing information accessibility.
+    \item Implemented \textbf{LoRA fine-tuning} techniques to improve model accuracy on domain-specific data.
+\end{itemize}
+
+\end{small}
+
+\end{document}

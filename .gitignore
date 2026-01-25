@@ -5,3 +5,7 @@
 *.fdb_latexmk
 *.aux
 SSR_TSRPT.pdf
+
+venv/
+.env
+resume_specializer/__pycache__/*
