@@ -1,0 +1,23 @@
+[BIO] Esad Kaya | Ottawa, ON | ekaya064@uottawa.ca | (613)-261-3853 | linkedin.com/in/esad-kaya-28b400215/ | github.com/Integer-Conversion-Error
+[EDU] UOttawa | BS CS (Co-op) | 09/22-12/26 | Awards: HackHill II Winner('24), Admission Schol(90-95%), UBC Phys Olym 1st('21) | Courses: Algo, DB, OS, C++, QA, Arch, Langs
+[SKILLS]
+> Langs: Python, Java, JS/TS, C/C++, PHP, Racket, SQL, DAX, Rust, Go
+> Tools: NumPy, Pandas, Matplotlib, SkLearn, TF, ONNX, OpenCV, RKNN, PyQt, BS4, Selenium, Playwright, Firebase, Supabase, Postgres/PostGIS, Redis, PowerBI
+> Web: Flask, HTML/CSS, XML, React, Node, NestJS, REST, GraphQL
+> DevOps: concurrent.futures, Threading, MultiProc, Docker, Git, AWS EC2/Cloudflare, Linux Bash
+> OS: Windows, Linux (Ub/Deb), macOS
+> Embedded: ESP32, OrangePi, Arduino, Sensors(mmWave/GPS), LTE, FPGA(Quartus), PCB(KiCAD), CAD(SolidWorks)
+> Other: OCR, FinAnalysis, Agile, UML, Edge-Cloud Arch
+[EXP]
+> Solace (Supp Eng Intern) Canada | 09/25-12/25: Diagnosed PubSub+ issues, authored KB articles, translated tech solutions for customers.
+> CRC (Soft Dev Intern) Canada | 01/25-04/25: Built PyQt GUI tools, optimized Python pipelines (parallel), auto-script gen (98% setup red).
+> Infra Canada (Jr Bus Analyst) Ottawa | 05/24-08/24: PowerBI/DAX dashboards, HR data cleaning (PowerQuery), standardized pipelines, senior mgmt data insights.
+> Raindrop Janitorial (Tech Supp Officer) Ottawa | 01/20-Pres: IT support, QuickBooks payroll (50+), Web dev (PHP/JS), building internal WFM (React/Node).
+[PROJ]
+> Raindropticon (Prod-Grade WFM): Full-stack monorepo (Nest/React19), PostGIS geofence, AI config (Gemini), Mobile app (battery-aware), CI/CD.
+> Parkopticon (Smart Parking): Edge AI (OrangePi/ESP32), Mobile app (Expo), YOLOv8 CV (mmWave/Cam), IoT mesh <50Wh.
+> Put It Down (Focus Monitor): Desktop CV app (MediaPipe) for attention tracking, head pose est, Tkinter GUI, gaze-app correlation.
+> AutoScraper: Flask app for AutoTrader.ca, concurrent scraping, Firebase, AI listing analysis.
+> Notesplicer (RAG): AI note/KB system, ChromaDB vector store, Gemini 2.5 RAG, LoRA fine-tuning.
+[LANGS] English(Native), Turkish(Native), French(Intermed), Russian(Elem)
+[SOFT] Analytical, Comm/Teamwork, Resourceful/Hobbyist, Time Mgmt

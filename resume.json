@@ -1,0 +1,236 @@
+{
+    "personal_info": {
+        "name": "Esad Kaya",
+        "location": "Ottawa, ON",
+        "email": "ekaya064@uottawa.ca",
+        "phone": "(613)-261-3853",
+        "links": {
+            "linkedin": "https://www.linkedin.com/in/esad-kaya-28b400215/",
+            "github": "https://github.com/Integer-Conversion-Error"
+        }
+    },
+    "education": [
+        {
+            "degree": "Honours Bachelor of Science in Computer Science (Co-op)",
+            "institution": "University of Ottawa",
+            "location": "Ottawa, ON",
+            "dates": "Sept 2022 – Dec 2026",
+            "awards": [
+                "Winner of Hack The Hill II: Ross Video FPGA Challenge (2024)",
+                "Admission Scholarship by University of Ottawa (90–95% admission average)",
+                "1st Place in Region by University of British Columbia Michael Smith Physics Olympics (2021)"
+            ],
+            "relevant_coursework": [
+                "Data Structures & Algorithms",
+                "Design and Analysis of Algorithms",
+                "Programming Language Concepts",
+                "Databases",
+                "Advanced C++ Programming",
+                "Computer Architecture",
+                "Software Quality Assurance",
+                "Operating Systems"
+            ]
+        }
+    ],
+    "technical_skills": {
+        "languages": [
+            "Python",
+            "Java",
+            "JavaScript/TypeScript",
+            "C/C++",
+            "PHP",
+            "Lisp (Racket)",
+            "SQL",
+            "DAX",
+            "Rust",
+            "Go"
+        ],
+        "tools_libraries": [
+            "NumPy",
+            "Pandas",
+            "Matplotlib",
+            "Scikit-Learn",
+            "TensorFlow",
+            "ONNX Runtime",
+            "OpenCV",
+            "RKNN Toolkit",
+            "PyQt",
+            "BeautifulSoup",
+            "Selenium",
+            "Playwright",
+            "Firebase",
+            "Supabase",
+            "PostgreSQL (incl. PostGIS)",
+            "Redis",
+            "Power BI"
+        ],
+        "web_development": [
+            "Flask",
+            "HTML/CSS",
+            "XML",
+            "JavaScript (ES6+)",
+            "React",
+            "TypeScript",
+            "Node.js",
+            "NestJS",
+            "RESTful APIs",
+            "GraphQL"
+        ],
+        "data_science_ai": [
+            "NLP",
+            "Machine Learning",
+            "Time-Series Analysis",
+            "Edge AI (quantized CV models, ONNX)",
+            "Data Visualization",
+            "Web Scraping",
+            "Large-Scale Data Processing"
+        ],
+        "devops_parallelization": [
+            "concurrent.futures",
+            "Threading",
+            "Multiprocessing",
+            "Docker",
+            "Git/GitHub",
+            "API Integrations",
+            "Cloud Services (AWS EC2, Cloudflare, Firebase, Gemini API)",
+            "Linux shell scripting"
+        ],
+        "operating_systems": [
+            "Windows",
+            "Linux (Ubuntu/Debian)",
+            "macOS"
+        ],
+        "embedded_hardware": [
+            "ESP32",
+            "Orange Pi",
+            "Arduino",
+            "Sensors (mmWave, accelerometer, GPS)",
+            "LTE modems",
+            "FPGA (Quartus)",
+            "PCB Design (KiCAD)",
+            "CAD (SolidWorks)"
+        ],
+        "other": [
+            "OCR",
+            "Financial Data Analysis",
+            "Agile Development",
+            "UML Diagrams",
+            "Edge-to-Cloud System Architecture"
+        ]
+    },
+    "experience": [
+        {
+            "role": "Support Engineer Intern",
+            "company": "Solace",
+            "location": "Canada",
+            "dates": "Sept 2025 – Dec 2025",
+            "highlights": [
+                "Diagnosed and resolved technical issues for Solace PubSub+ products, ensuring high customer satisfaction.",
+                "Authored and maintained knowledge base articles to accelerate solution delivery for customers and internal teams.",
+                "Translated complex technical solutions for diverse customer audiences, maximizing clarity and understanding."
+            ]
+        },
+        {
+            "role": "Software Developer Intern",
+            "company": "Communications Research Center",
+            "location": "Canada",
+            "dates": "Jan 2025 – April 2025",
+            "highlights": [
+                "Developed cross-platform GUI research tools using PyQt, enhancing researcher workflow efficiency.",
+                "Generated data visualizations for technical reports using Matplotlib, improving clarity of research findings.",
+                "Optimized data pipelines using Python parallelization, reducing execution time.",
+                "Implemented automatic script generation for quick setup, reducing setup time by 98% and startup time by 95%."
+            ]
+        },
+        {
+            "role": "Student Junior Business Analyst",
+            "company": "HR – Infrastructure Canada",
+            "location": "Ottawa, ON",
+            "dates": "May 2024 – Aug 2024",
+            "highlights": [
+                "Prototyped, designed, and built interactive dashboards using Power BI and DAX for senior directors.",
+                "Ensured data consistency by performing cleaning and transformation on HR datasets using Power Query.",
+                "Streamlined data pipelines by standardizing formats and handling missing data, improving report generation speed.",
+                "Delivered data-driven insights through reports and dashboards, supporting senior management's decision-making."
+            ]
+        },
+        {
+            "role": "Technical Support Officer",
+            "company": "Raindrop Janitorial Services Corp.",
+            "location": "Ottawa, ON",
+            "dates": "Jan 2020 – Present",
+            "highlights": [
+                "Resolved hardware, software, and network issues, ensuring secure and uninterrupted business operations for head office.",
+                "Efficiently executed payroll with QuickBooks, handling 50+ employee paychecks accurately and on time.",
+                "Developed and maintained the company website using PHP, HTML/CSS, and JavaScript, enhancing online presence and customer engagement.",
+                "Developing a new internal WFM system to optimize employee scheduling and task management using React and Node.js."
+            ]
+        }
+    ],
+    "projects": [
+        {
+            "name": "Raindropticon: Workforce Management System",
+            "status": "Private Production-Grade Project",
+            "link": "https://www.raindropticon.com",
+            "highlights": [
+                "Developed and deployed a full-stack monorepo solution (NestJS, React 19, React Native) for managing distributed cleaning workforces.",
+                "Engineered a geospatial engine using PostGIS for sub-meter accurate geofence validation, preventing false clock-ins.",
+                "Implemented AI-assisted configuration, reducing first-time startup time by 90%, and integrated Gemini Vision for task verification.",
+                "Built a cross-platform mobile app with battery-aware background tracking native modules.",
+                "Established a resilient CI/CD pipeline with automated Unit & E2E testing, ensuring reliable production deployments."
+            ]
+        },
+        {
+            "name": "Parkopticon: Smart Parking & Edge AI Sentinel",
+            "github": "https://github.com/Integer-Conversion-Error/parkopticon",
+            "highlights": [
+                "Developed a cross-platform mobile app (React Native/Expo) for crowdsourced real-time parking and enforcement tracking.",
+                "Designed an Edge AI Sentinel system using Orange Pi 5 (RK3588S) and ESP32 nodes for vehicle security.",
+                "Implemented low-power computer vision pipelines (YOLOv8) processing mmWave radar and camera feeds.",
+                "Engineered a distributed IoT mesh for 360° monitoring with < 50Wh overnight power consumption."
+            ]
+        },
+        {
+            "name": "Put It Down: AI Focus & Distraction Monitor",
+            "github": "https://github.com/Integer-Conversion-Error/put-it-down",
+            "highlights": [
+                "Developed a desktop application combining computer vision (MediaPipe) and OS monitoring to quantify user focus.",
+                "Implemented real-time head pose estimation to detect distractions (e.g., looking at phone) using OpenCV and vector math.",
+                "Built a responsive Tkinter GUI utilizing multithreading to maintain high frame rates while tracking window activity.",
+                "Designed configurable tracking algorithms to correlate gaze direction with active application states for precise metrics."
+            ]
+        },
+        {
+            "name": "AutoTrader Web Scraping Application",
+            "github": "https://github.com/Integer-Conversion-Error/AutoScraper",
+            "highlights": [
+                "Developed a Python/Flask web app to automate AutoTrader.ca vehicle searches with advanced filtering.",
+                "Implemented concurrent scraping (concurrent.futures) and persistent storage of search criteria/results using Firebase.",
+                "Integrated AI analysis for listing reliability, pricing insights, and negotiation points via Google Custom Search API."
+            ]
+        },
+        {
+            "name": "Notesplicer: Note Summarization and RAG System",
+            "github": "https://github.com/Integer-Conversion-Error/Note-Splicer",
+            "highlights": [
+                "Developed an AI system for processing, organizing, and querying personal notes using Retrieval-Augmented Generation (RAG).",
+                "Transformed unstructured text notes into a structured, searchable knowledge base with generative AI.",
+                "Built a persistent ChromaDB vector database for efficient semantic search and information retrieval.",
+                "Implemented RAG with Gemini 2.5 for coherent answer generation from notes.",
+                "Used LoRA fine-tuning to enhance model performance on domain-specific note content."
+            ]
+        }
+    ],
+    "soft_skills": [
+        "Analytical problem solver and quick learner",
+        "Excellent communication & teamwork; strong work ethic",
+        "Resourceful, self-taught in new technologies through tinkering hobby",
+        "Time management, attention to detail, and adaptability"
+    ],
+    "languages": {
+        "English": "Native",
+        "Turkish": "Native",
+        "French": "Intermediate",
+        "Russian": "Elementary"
+    }
+}
