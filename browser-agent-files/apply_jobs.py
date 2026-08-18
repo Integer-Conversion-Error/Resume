@@ -14,7 +14,12 @@ from browser_use.tokens.service import TokenCost
 # Load environment variables
 load_dotenv()
 
+import sys
+from typing import Optional, Dict, Any
+from langchain_core.outputs import ChatResult, ChatGeneration
+from langchain_core.messages import AIMessage
 from pydantic import BaseModel
+from langchain_openai import ChatOpenAI as BaseChatOpenAI
 
 # Define Custom Tools
 controller = Controller()
@@ -31,10 +36,14 @@ SHARED_APPLICATION_TASK_TEMPLATE = """
      - **Handling "Account Exists"**: If you see "User already exists", STOP creating. Click "Sign In".
      - **Bypass Resume**: When asked how to apply, select **'Apply without resume'**. This is CRITICAL to ensure we fill details manually.
 
-3. **Profile Basics**:
+3. **Profile Basics & Interaction Rules**:
    - **Email**: Always use the Gmail address provided in the context.
    - **Password**: Use the Primary Password (`WORKFORCE_PASS`).
    - Fill out First Name, Last Name, Phone, and Address.
+   - **ANTI-LOOPING RULES (CRITICAL)**:
+     - **Stubborn Fields**: If you type into a field (like Login/Email) and it resets or doesn't persist, try ONE time to use JavaScript (`evaluate`) to set the value. If it still fails, MOVE ON. Do not get stuck in a loop of typing the same text.
+     - **Dropdowns**: If clicking a dropdown doesn't reveal options, try typing the value directly into the element or using arrow keys. Do not click the same dropdown more than twice.
+     - **Scrolling**: Do not scroll up and down repeatedly. Scan the page once to find what you need.
 
 4. **Experience & Education**:
    - **Work History**: Add entries for each role in my resume.
@@ -107,15 +116,13 @@ WORKDAY_APPLICATION_TASK = """
    - **Education**: 
      - Institution: "University of Ottawa"
      - Degree: "Bachelor of Science"
-     - **Field of Study - CRITICAL**: 
-       - **Action**: Click the dropdown input. 
-       - **Search**: Type "Computer" to filter the list.
-       - **Wait**: Wait 2 seconds for the list to filter.
-       - **Target**: You are looking for the exact text **"Computer and Information Science"** (preferred) or "Computer Science".
-       - **Selection Strategy**:
-         - **Primary**: `div[data-automation-label="Computer and Information Science"]`
-         - **Fallback**: `div[data-automation-label="Computer Science"]`
-       - **FORCE CLICK**: `evaluate('document.querySelector("div[data-automation-label=\\'Computer and Information Science\\']").click()')`
+       - **Field of Study - CRITICAL**: 
+        - **Action**: Click the dropdown input to focus it.
+        - **Input Strategy**: 
+          - Type "Computer Science".
+          - Press **ENTER** key.
+          - Press **ENTER** key AGAIN (Total 2 times).
+        - **Reason**: This sequence strictly selects the first matching item without requiring complex DOM selection.
 
 5. **Skills**:
    - Add skills. Click the item in the dropdown if it appears.
@@ -137,6 +144,10 @@ class RateLimitedLLM:
         self.total_completion_tokens = 0
         self.token_service = TokenCost(include_cost=True)
         self.start_time = time.time()
+
+    @property
+    def model(self):
+        return self.model_name
     
     def __getattr__(self, name):
         # Delegate access to the underlying LLM for other attributes
@@ -205,6 +216,145 @@ class RateLimitedLLM:
                 else:
                     raise e
         raise Exception("Rate limit retries exhausted.")
+
+
+from browser_use.llm.openai.like import ChatOpenAILike
+from browser_use.llm.views import ChatInvokeCompletion, ChatInvokeUsage
+from dataclasses import dataclass, field
+from typing import TypeVar
+from pydantic import BaseModel as PydanticBaseModel
+
+T = TypeVar('T', bound=PydanticBaseModel)
+
+@dataclass
+class GrokChatOpenAI(ChatOpenAILike):
+    """
+    Wrapper for Grok models via OpenRouter to handle reasoning content structure.
+    Extends browser-use's ChatOpenAILike for proper integration.
+    """
+    reasoning_effort: str = "medium"
+    reasoning_models: list = field(default_factory=lambda: ['grok-3', 'grok-4', 'grok-4.1'])
+
+    async def ainvoke(
+        self, messages, output_format=None, **kwargs
+    ):
+        """
+        Invoke the model with the given messages.
+        Handles Grok's reasoning parameter and strips reasoning from output.
+        """
+        from browser_use.llm.openai.serializer import OpenAIMessageSerializer
+        from openai.types.shared_params.response_format_json_schema import JSONSchema, ResponseFormatJSONSchema
+        from browser_use.llm.schema import SchemaOptimizer
+        
+        sys.stderr.write(f"\n[DEBUG] GrokChatOpenAI.ainvoke called\n")
+        
+        openai_messages = OpenAIMessageSerializer.serialize_messages(messages)
+
+        try:
+            model_params = {}
+
+            if self.temperature is not None:
+                model_params['temperature'] = self.temperature
+
+            if self.frequency_penalty is not None:
+                model_params['frequency_penalty'] = self.frequency_penalty
+
+            if self.max_completion_tokens is not None:
+                model_params['max_completion_tokens'] = self.max_completion_tokens
+
+            if self.top_p is not None:
+                model_params['top_p'] = self.top_p
+
+            if self.seed is not None:
+                model_params['seed'] = self.seed
+
+            # Add reasoning for Grok models
+            if any(m.lower() in str(self.model).lower() for m in self.reasoning_models):
+                model_params['extra_body'] = {'reasoning': {'effort': self.reasoning_effort}}
+                # Remove temperature for reasoning models
+                model_params.pop('temperature', None)
+                model_params.pop('frequency_penalty', None)
+
+            if output_format is None:
+                # Return string response
+                response = await self.get_client().chat.completions.create(
+                    model=self.model,
+                    messages=openai_messages,
+                    **model_params,
+                )
+
+                # Process content - strip reasoning if list
+                content_out = response.choices[0].message.content or ''
+                if isinstance(content_out, list):
+                    text_content = ""
+                    for block in content_out:
+                        if isinstance(block, dict) and block.get('type') == 'text':
+                            text_content += block.get('text', '')
+                    content_out = text_content
+
+                usage = self._get_usage(response)
+                return ChatInvokeCompletion(
+                    completion=content_out,
+                    usage=usage,
+                    stop_reason=response.choices[0].finish_reason if response.choices else None,
+                )
+
+            else:
+                response_format: JSONSchema = {
+                    'name': 'agent_output',
+                    'strict': True,
+                    'schema': SchemaOptimizer.create_optimized_json_schema(
+                        output_format,
+                        remove_min_items=self.remove_min_items_from_schema,
+                        remove_defaults=self.remove_defaults_from_schema,
+                    ),
+                }
+
+                if self.dont_force_structured_output:
+                    response = await self.get_client().chat.completions.create(
+                        model=self.model,
+                        messages=openai_messages,
+                        **model_params,
+                    )
+                else:
+                    response = await self.get_client().chat.completions.create(
+                        model=self.model,
+                        messages=openai_messages,
+                        response_format=ResponseFormatJSONSchema(json_schema=response_format, type='json_schema'),
+                        **model_params,
+                    )
+
+                # Process content - strip reasoning if list
+                raw_content = response.choices[0].message.content
+                if raw_content is None:
+                    from browser_use.llm.exceptions import ModelProviderError
+                    raise ModelProviderError(
+                        message='Failed to parse structured output from model response',
+                        status_code=500,
+                        model=self.name,
+                    )
+
+                if isinstance(raw_content, list):
+                    text_content = ""
+                    for block in raw_content:
+                        if isinstance(block, dict) and block.get('type') == 'text':
+                            text_content += block.get('text', '')
+                    raw_content = text_content
+
+                usage = self._get_usage(response)
+                parsed = output_format.model_validate_json(raw_content)
+
+                return ChatInvokeCompletion(
+                    completion=parsed,
+                    usage=usage,
+                    stop_reason=response.choices[0].finish_reason if response.choices else None,
+                )
+
+        except Exception as e:
+            sys.stderr.write(f"\n[DEBUG] GrokChatOpenAI.ainvoke error: {e}\n")
+            from browser_use.llm.exceptions import ModelProviderError
+            raise ModelProviderError(message=str(e), model=self.name) from e
+
 
 class SaveLinkArgs(BaseModel):
     url: str
@@ -288,24 +438,14 @@ async def run_agent(task_description, llm=None, model_name="gemini", use_cdp=Fal
         if not api_key:
             print("Error: OPENROUTER_API_KEY not found in .env for Grok model.")
             return None, None
-        # Try to use langchain_openai directly if possible, or fallback to standard init without kwargs
-        # To enable reasoning, we likely need the full ChatOpenAI class
-        try:
-            from langchain_openai import ChatOpenAI as LangChainChatOpenAI
-            llm = LangChainChatOpenAI(
-                model='x-ai/grok-4.1-fast',
-                base_url='https://openrouter.ai/api/v1',
-                api_key=api_key,
-                reasoning="enabled"
-            )
-        except ImportError:
-            # Fallback to browser_use's restricted class (no reasoning)
-             print("Warning: langchain_openai not found, using browser_use default (No Reasoning).")
-             llm = ChatOpenAI(
-                model='x-ai/grok-4.1-fast', 
-                base_url='https://openrouter.ai/api/v1',
-                api_key=api_key,
-            )
+        # Use our browser-use-native GrokChatOpenAI wrapper
+        llm = GrokChatOpenAI(
+            model='x-ai/grok-4.1-fast',
+            base_url='https://openrouter.ai/api/v1',
+            api_key=api_key,
+            reasoning_effort='medium',
+            temperature=0.2
+        )
     elif llm is None or model_name == "gemini":
          # Default fallback or explicit gemini
          # Re-import here if needed or assume passed from main
@@ -393,7 +533,8 @@ async def run_agent(task_description, llm=None, model_name="gemini", use_cdp=Fal
         browser=browser,
         controller=controller,
         # Allow the agent to access the explicit resume file path
-        available_file_paths=[r"K:\Self Improvement\Coding\Resume\resume_new.pdf"]
+        available_file_paths=[r"K:\Self Improvement\Coding\Resume\resume_new.pdf"],
+        max_actions_per_step=10
     )
 
     try:
@@ -472,12 +613,17 @@ async def main():
            - **CRITICAL**: Do NOT click on "Dashboard" (it simply reloads the page).
            - **IMPORTANT**: DO NOT use the "Search by job title" feature. Use ONLY the "More Filters" button.
         {"" if args.skip_filters else """4. **Apply Filters** (Click 'More Filters' to open the modal):
-           - **Program of Study**: Click the arrow next to 'Engineering' to expand it. Select 'Software Engineering' and 'Computer Science'. Click 'Apply Filters' (if inside the dropdown) or clear the dropdown.
+           - **Program of Study**: 
+             - Click the arrow next to 'Engineering' to expand it. 
+             - Select 'Software Engineering' and 'Computer Science'. 
+             - **CRITICAL**: Selecting these programs will open an OVERLAYING MODAL. 
+             - You MUST click the confirmation button (e.g., 'Done', 'Close', or 'Apply') WITHIN that small overlay modal to return to the main filter modal. 
+             - If the overlay modal doesn't close automatically, look for an 'X' or click outside of it.
            - **Job Duration**: Select '4 month'.
            - **Work Model**: Select 'On-Site' and 'Hybrid'. (CRITICAL: Ignore 'Remote').
            - **Country**: Select 'Canada'.
            - **Province**: (Wait for it to appear after selecting Country) Select 'Ontario'.
-           - Click 'Apply Filters' button to run the search."""}
+           - **FINAL ACTION**: Ensure you are back on the main filter modal. Click the 'Apply Filters' button at the bottom of the modal to run the search."""}
         5. **Execute Job Search & Application**:
            - Iterate through the results.
            - **WAIT**: After clicking on a job card/title to view details, **wait at least 7 seconds** for the page to update (it is very slow).
