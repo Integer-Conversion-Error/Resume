@@ -14,7 +14,7 @@
             "degree": "Honours Bachelor of Science in Computer Science (Co-op)",
             "institution": "University of Ottawa",
             "location": "Ottawa, ON",
-            "dates": "Sept 2022 – Dec 2026",
+            "dates": "Sept 2022 – May 2027",
             "awards": [
                 "Winner of Hack The Hill II: Ross Video FPGA Challenge (2024)",
                 "Admission Scholarship by University of Ottawa (90–95% admission average)",
@@ -119,6 +119,21 @@
         ]
     },
     "experience": [
+        {
+            "role": "Software Engineer Intern",
+            "company": "Entrust",
+            "location": "Ottawa, ON, Canada",
+            "dates": "May 2026 – Present",
+            "highlights": [
+                "Delivered front-end and back-end changes on the IDaaS platform using TypeScript, JavaScript, and Java.",
+                "Improved insights and real-time data analysis over anonymized customer usage on production systems serving 10,000,000+ users.",
+                "Architected AWS S3 data storage for customer-success records — fast lookup, access-controlled.",
+                "Collaborated in Agile ceremonies (stand-ups, grooming) to grow the platform's capabilities.",
+                "Built a Redis-based heartbeat that paged on-call within 5 minutes of failure.",
+                "Wrote Jest mock and DOM tests to catch regressions before they shipped.",
+                "Built the full Identity Threat Detection and Response dashboard end-to-end on Redis, designed to be modular so individual pieces could be swapped out."
+            ]
+        },
         {
             "role": "Support Engineer Intern",
             "company": "Solace",
