@@ -1,4 +1,4 @@
-\documentclass[11pt]{article}
+\documentclass[10pt]{article}
 \usepackage[margin=0.5in]{geometry}
 \usepackage{setspace}
 \usepackage{array}
@@ -8,7 +8,7 @@
 \usepackage{enumitem} % Better list control
 
 % Tighten section spacing
-\titlespacing*{\section}{0pt}{1.0ex plus 1ex minus .2ex}{0.5ex plus .2ex}
+\titlespacing*{\section}{0pt}{0.5ex plus .5ex minus .2ex}{0.3ex plus .2ex}
 
 % Global list settings to save space
 \setlist[itemize]{noitemsep, topsep=0pt, parsep=0pt, partopsep=0pt, leftmargin=*}
@@ -20,9 +20,9 @@
 %==================== HEADER ====================%
 \begin{center}
     {\Huge \textbf{Esad Kaya}}\\
-    \vspace{3pt}
+    \vspace{0pt}
     Ottawa, ON \\
-    \texttt{ekaya064@uottawa.ca} \quad | \quad (613)-261-3853 \quad | \quad
+    \texttt{esad.n.kaya@gmail.com} \quad | \quad (613)-261-3853 \quad | \quad
     \href{https://www.linkedin.com/in/esad-kaya-28b400215/}{LinkedIn Profile} \quad | \quad
     \href{https://github.com/Integer-Conversion-Error}{GitHub Profile}
 \end{center}
@@ -45,13 +45,21 @@
     \item \textbf{Cloud \& DevOps:} AWS (EC2), Docker, Linux (Ubuntu/Debian), Git/GitHub, CI/CD, Cloudflare, Firebase.
     \item \textbf{Systems \& Security:} Network Security Basics, Distributed Systems, Multithreading, Parallelization, Edge AI.
     \item \textbf{Libraries/Frameworks:} NumPy, Pandas, TensorFlow, ONNX Runtime, OpenCV, React, Node.js, NestJS, PostGIS.
-    \item \textbf{Hardware:} FPGA (Quartus), ESP32, Embedded Systems, Sensors (mmWave), PCB Design.
+    \item \textbf{Hardware:} FPGA (Quartus), ESP32-P4, Embedded Systems, Sensors (mmWave), PCB Design.
 \end{itemize}
 \end{small}
 
 %==================== EXPERIENCE ====================%
 \section*{Relevant Experience}
 \begin{small}
+\noindent\textbf{Software Engineer Intern} \hfill \textit{May 2026 -- Present} \\
+\textit{Entrust, Ottawa, ON, Canada}
+\begin{itemize}[leftmargin=1.5em, noitemsep, topsep=2pt]
+    \item Delivered day-to-day IDaaS UI updates and backend changes using \textbf{TypeScript}, \textbf{JavaScript}, and \textbf{Java}.
+    \item Built a \textbf{Redis}-based heartbeat that alerted customers within \textbf{5 minutes} of failure.
+    \item Built a modular \textbf{Redis} Identity Threat Detection and Response dashboard end-to-end and deployed it across \textbf{hundreds of tenants}, including individual tenants with over \textbf{10 million users}.
+\end{itemize}
+
 \noindent\textbf{Support Engineer Intern} \hfill \textit{Sept 2025 -- Dec 2025} \\
 \textit{Solace, Canada}
 \begin{itemize}
@@ -60,7 +68,7 @@
     \item Authored technical documentation to accelerate incident response times for internal engineering teams.
 \end{itemize}
 
-\vspace{3pt}
+\vspace{0pt}
 
 \noindent\textbf{Software Developer Intern} \hfill \textit{Jan 2025 -- April 2025} \\
 \textit{Communications Research Center, Canada}
@@ -71,7 +79,7 @@
     \item Visualized complex signal data using \textbf{Matplotlib} to support technical reporting and analysis.
 \end{itemize}
 
-\vspace{3pt}
+\vspace{0pt}
 
 \noindent\textbf{Technical Support Officer \& Full Stack Developer} \hfill \textit{Jan 2020 -- Present} \\
 \textit{Raindrop Janitorial Services Corp., Ottawa, ON}
@@ -80,6 +88,8 @@
     \item Developed and maintain the company's web presence using \textbf{PHP} and \textbf{JavaScript}, ensuring high availability.
 \end{itemize}
 \end{small}
+
+
 
 %==================== PROJECTS ====================%
 \section*{Projects}
@@ -91,19 +101,20 @@
     \item Built a \textbf{geospatial engine} with \textbf{PostGIS} for sub-meter accurate geofence validation to prevent fraudulent activity.
     \item Designed a modular backend architecture with \textbf{strict typing (GraphQL)} to ensure scalability and maintainability.
     \item Implemented \textbf{offline resilience} and battery-aware background tracking modules for the mobile client.
+    \item Integrated \textbf{Gemini vision} to score task-photo quality, annotate issues, and escalate to managers; implemented \textbf{Redis} retry jobs, bounded task context and image batching, and AI usage tracking.
 \end{itemize}
 
-\vspace{3pt}
+\vspace{0pt}
 
 \noindent\textbf{Parkopticon: Edge AI Security Sentinel} \hfill \textit{Python, C++, OpenCV, Embedded Systems}
 \begin{itemize}
-    \item Designed a distributed \textbf{Edge AI} security system using \textbf{Orange Pi 5} and \textbf{ESP32} nodes for real-time vehicle monitoring.
+    \item Designed a distributed \textbf{Edge AI} security system using \textbf{ESP32-P4} nodes for real-time vehicle monitoring.
     \item Implemented low-latency \textbf{computer vision pipelines} (YOLOv8/NanoDet) processing mmWave radar and camera feeds.
     \item Optimized inference for edge devices using \textbf{ONNX Runtime}, achieving real-time detection with minimal power draw.
     \item Engineered a robust IoT mesh network for 360$^{\circ}$ security coverage with \textless 50Wh overnight power consumption.
 \end{itemize}
 
-\vspace{3pt}
+\vspace{0pt}
 
 \noindent\textbf{Notesplicer: AI-Powered RAG Knowledge Base} \hfill \textit{Python, Gemini AI, Vector DB}
 \begin{itemize}

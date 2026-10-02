@@ -1,0 +1,93 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.5in]{geometry}
+\usepackage{setspace}
+\usepackage{array}
+\usepackage{hyperref}
+\usepackage{paralist}
+\usepackage{titlesec}
+\usepackage{enumitem} % Switched to enumitem for better control
+
+% Formatting setup
+\titlespacing*{\section}{0pt}{1.2ex plus 1ex minus .2ex}{0.8ex plus .2ex}
+\renewcommand{\baselinestretch}{1.05}
+\pagenumbering{gobble} % Remove page numbers
+
+\begin{document}
+
+%==================== HEADER ====================%
+\begin{center}
+    {\Huge \textbf{Esad Kaya}}\\
+    \vspace{5pt}
+    Ottawa, ON \quad | \quad (613)-261-3853 \quad | \quad \texttt{esad.n.kaya@gmail.com} \\
+    \href{https://www.linkedin.com/in/esad-kaya-28b400215/}{LinkedIn: esad-kaya} \quad | \quad
+    \href{https://github.com/Integer-Conversion-Error}{GitHub: Integer-Conversion-Error}
+\end{center}
+
+\hrule
+\vspace{-0.5em}
+
+
+% Ericsson Junior AI Developer targeted resume.
+\section*{Education}
+\noindent\textbf{Honours B.Sc. in Computer Science (Co-op)} \hfill \textit{Expected May 2027} \\
+\textit{University of Ottawa, Ottawa, ON}
+\begin{small}
+\begin{itemize}[leftmargin=1.5em, noitemsep, topsep=2pt]
+    \item Hack The Hill II: Ross Video FPGA Challenge Winner (2024).
+    \item Coursework: Data Structures \& Algorithms, Databases, Operating Systems, Software Quality Assurance.
+\end{itemize}
+\end{small}
+
+\section*{Technical Skills}
+\begin{small}
+\begin{itemize}[leftmargin=1.5em, noitemsep, topsep=2pt]
+    \item \textbf{Languages:} Python, TypeScript/JavaScript, Java, C/C++, SQL.
+    \item \textbf{AI \& Data:} Gemini API, computer vision, RAG, ChromaDB, OpenCV, Pandas, NumPy.
+    \item \textbf{Backend \& Tools:} NestJS, Node.js, React, PostgreSQL, Redis, Docker, Linux, Git, Jest.
+\end{itemize}
+\end{small}
+
+\section*{Experience}
+\begin{small}
+\noindent\textbf{Software Engineer Intern} \hfill \textit{May 2026 -- Present} \\
+\textit{Entrust, Ottawa, ON}
+\begin{itemize}[leftmargin=1.5em, noitemsep, topsep=2pt]
+    \item Delivered day-to-day IDaaS UI updates and backend changes using \textbf{TypeScript}, \textbf{JavaScript}, and \textbf{Java}.
+    \item Built a modular \textbf{Redis} Identity Threat Detection and Response dashboard end-to-end and deployed it across \textbf{hundreds of tenants}, including individual tenants with over \textbf{10 million users}.
+    \item Built a \textbf{Redis} heartbeat that alerted customers within \textbf{5 minutes} of failure; wrote Jest mock and DOM tests to catch regressions.
+\end{itemize}
+
+\noindent\textbf{Support Engineer Intern} \hfill \textit{Sept 2025 -- Dec 2025} \\
+\textit{Solace, Canada}
+\begin{itemize}[leftmargin=1.5em, noitemsep, topsep=2pt]
+    \item Diagnosed Solace PubSub+ messaging issues and documented solutions for customers and engineering teams.
+\end{itemize}
+
+\noindent\textbf{Software Developer Intern} \hfill \textit{Jan 2025 -- April 2025} \\
+\textit{Communications Research Center, Canada}
+\begin{itemize}[leftmargin=1.5em, noitemsep, topsep=2pt]
+    \item Built \textbf{Python/PyQt} research tools and Matplotlib visualizations; optimized data pipelines with multiprocessing.
+    \item Automated script generation, reducing environment setup time by \textbf{98\%} and startup time by \textbf{95\%}.
+\end{itemize}
+\end{small}
+
+\section*{Selected AI Projects}
+\begin{small}
+\noindent\textbf{Raindropticon: Workforce Management \& AI Task Review} \hfill \href{https://www.raindropticon.com}{raindropticon.com}
+\begin{itemize}[leftmargin=1.5em, noitemsep, topsep=2pt]
+    \item Built a full-stack workforce management system with \textbf{NestJS}, \textbf{React}, and \textbf{React Native}.
+    \item Integrated \textbf{Gemini vision} to score task-photo quality, annotate issues, and escalate to managers.
+    \item Implemented \textbf{Redis} retry jobs, bounded task context and image batching, and AI usage tracking.
+\end{itemize}
+
+\noindent\textbf{Notesplicer: RAG Knowledge Base} \hfill \href{https://github.com/Integer-Conversion-Error/Note-Splicer}{GitHub}
+\begin{itemize}[leftmargin=1.5em, noitemsep, topsep=2pt]
+    \item Built a \textbf{ChromaDB} vector store for semantic search and integrated \textbf{Gemini} to answer questions from retrieved notes.
+\end{itemize}
+
+\noindent\textbf{ParkOpticon: Smart Parking \& Edge AI Sentinel} \hfill \href{https://github.com/Integer-Conversion-Error/parkopticon}{GitHub}
+\begin{itemize}[leftmargin=1.5em, noitemsep, topsep=2pt]
+    \item Designed an \textbf{ESP32-P4} vehicle-security system with a React Native companion app.
+\end{itemize}
+\end{small}
+\end{document}

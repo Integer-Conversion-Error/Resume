@@ -2,7 +2,7 @@
     "personal_info": {
         "name": "Esad Kaya",
         "location": "Ottawa, ON",
-        "email": "ekaya064@uottawa.ca",
+        "email": "esad.n.kaya@gmail.com",
         "phone": "(613)-261-3853",
         "links": {
             "linkedin": "https://www.linkedin.com/in/esad-kaya-28b400215/",
@@ -101,8 +101,7 @@
             "macOS"
         ],
         "embedded_hardware": [
-            "ESP32",
-            "Orange Pi",
+            "ESP32-P4",
             "Arduino",
             "Sensors (mmWave, accelerometer, GPS)",
             "LTE modems",
@@ -125,13 +124,13 @@
             "location": "Ottawa, ON, Canada",
             "dates": "May 2026 – Present",
             "highlights": [
-                "Delivered front-end and back-end changes on the IDaaS platform using TypeScript, JavaScript, and Java.",
-                "Improved insights and real-time data analysis over anonymized customer usage on production systems serving 10,000,000+ users.",
+                "Delivered day-to-day IDaaS UI updates and backend changes using TypeScript, JavaScript, and Java.",
+                "Improved insights and real-time data analysis over anonymized customer usage.",
                 "Architected AWS S3 data storage for customer-success records — fast lookup, access-controlled.",
                 "Collaborated in Agile ceremonies (stand-ups, grooming) to grow the platform's capabilities.",
-                "Built a Redis-based heartbeat that paged on-call within 5 minutes of failure.",
+                "Built a Redis-based heartbeat that alerted customers within 5 minutes of failure.",
                 "Wrote Jest mock and DOM tests to catch regressions before they shipped.",
-                "Built the full Identity Threat Detection and Response dashboard end-to-end on Redis, designed to be modular so individual pieces could be swapped out."
+                "Built a modular Redis Identity Threat Detection and Response dashboard end-to-end and deployed it across hundreds of tenants, including individual tenants with over 10 million users."
             ]
         },
         {
@@ -190,7 +189,7 @@
             "highlights": [
                 "Developed and deployed a full-stack monorepo solution (NestJS, React 19, React Native) for managing distributed cleaning workforces.",
                 "Engineered a geospatial engine using PostGIS for sub-meter accurate geofence validation, preventing false clock-ins.",
-                "Implemented AI-assisted configuration, reducing first-time startup time by 90%, and integrated Gemini Vision for task verification.",
+                "Integrated Gemini vision to score task-photo quality, annotate issues, and escalate to managers; implemented Redis retry jobs, bounded task context and image batching, and AI usage tracking.",
                 "Built a cross-platform mobile app with battery-aware background tracking native modules.",
                 "Established a resilient CI/CD pipeline with automated Unit & E2E testing, ensuring reliable production deployments."
             ]
@@ -200,7 +199,7 @@
             "github": "https://github.com/Integer-Conversion-Error/parkopticon",
             "highlights": [
                 "Developed a cross-platform mobile app (React Native/Expo) for crowdsourced real-time parking and enforcement tracking.",
-                "Designed an Edge AI Sentinel system using Orange Pi 5 (RK3588S) and ESP32 nodes for vehicle security.",
+                "Designed an Edge AI Sentinel system using ESP32-P4 nodes for vehicle security.",
                 "Implemented low-power computer vision pipelines (YOLOv8) processing mmWave radar and camera feeds.",
                 "Engineered a distributed IoT mesh for 360° monitoring with < 50Wh overnight power consumption."
             ]
