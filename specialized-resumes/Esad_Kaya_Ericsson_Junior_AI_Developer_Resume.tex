@@ -1,93 +1,144 @@
+% Ericsson-tailored content in Esad Kaya's GitHub Resume template.
+% Formatting source: https://github.com/Integer-Conversion-Error/Resume/blob/main/resume.tex
+% Compile with pdfLaTeX. No custom fonts or assets are required.
 \documentclass[11pt]{article}
+\usepackage{accsupp}
 \usepackage[margin=0.5in]{geometry}
 \usepackage{setspace}
 \usepackage{array}
 \usepackage{hyperref}
 \usepackage{paralist}
 \usepackage{titlesec}
-\usepackage{enumitem} % Switched to enumitem for better control
 
-% Formatting setup
-\titlespacing*{\section}{0pt}{1.2ex plus 1ex minus .2ex}{0.8ex plus .2ex}
-\renewcommand{\baselinestretch}{1.05}
-\pagenumbering{gobble} % Remove page numbers
+% Reduce spacing around section titles
+\titlespacing*{\section}{0pt}{1.5ex plus 1ex minus .2ex}{1.0ex plus .2ex}
+
+\renewcommand{\baselinestretch}{1.1}
+% Preserve the template's bullet glyph while making extracted text accessible.
+\renewcommand{\labelitemi}{\BeginAccSupp{method=hex,unicode,ActualText=2022}\textbullet\EndAccSupp{}}
+
+\hypersetup{pdftitle={Esad Kaya Resume},pdfauthor={Esad Kaya},pdfsubject={Junior AI Developer}}
 
 \begin{document}
 
-%==================== HEADER ====================%
 \begin{center}
     {\Huge \textbf{Esad Kaya}}\\
     \vspace{5pt}
-    Ottawa, ON \quad | \quad (613)-261-3853 \quad | \quad \texttt{esad.n.kaya@gmail.com} \\
-    \href{https://www.linkedin.com/in/esad-kaya-28b400215/}{LinkedIn: esad-kaya} \quad | \quad
-    \href{https://github.com/Integer-Conversion-Error}{GitHub: Integer-Conversion-Error}
+    Ottawa, ON \\
+    \href{mailto:esad.n.kaya@gmail.com}{\texttt{esad.n.kaya@gmail.com}} \quad | \quad (613)-261-3853 \quad | \quad
+    \href{https://www.linkedin.com/in/esad-kaya-28b400215/}{LinkedIn Profile} \quad | \quad
+    \href{https://github.com/Integer-Conversion-Error}{GitHub Profile}
 \end{center}
 
+
 \hrule
-\vspace{-0.5em}
+\vspace{6pt}
 
 
-% Ericsson Junior AI Developer targeted resume.
-\section*{Education}
-\noindent\textbf{Honours B.Sc. in Computer Science (Co-op)} \hfill \textit{Expected May 2027} \\
-\textit{University of Ottawa, Ottawa, ON}
 \begin{small}
-\begin{itemize}[leftmargin=1.5em, noitemsep, topsep=2pt]
-    \item Hack The Hill II: Ross Video FPGA Challenge Winner (2024).
-    \item Coursework: Data Structures \& Algorithms, Databases, Operating Systems, Software Quality Assurance.
-\end{itemize}
+\noindent Computer Science co-op student graduating May 2027, with experience building Python research tools, production software, and data dashboards. AI projects include Gemini-based RAG with ChromaDB, LoRA fine-tuning, and edge computer vision.
 \end{small}
-
+\section*{Education}
+\noindent\textbf{Honours Bachelor of Science in Computer Science (Co-op)} \hfill \textit{Sept 2022 -- May 2027} \\
+\textit{University of Ottawa, Ottawa, ON}
 \section*{Technical Skills}
 \begin{small}
-\begin{itemize}[leftmargin=1.5em, noitemsep, topsep=2pt]
-    \item \textbf{Languages:} Python, TypeScript/JavaScript, Java, C/C++, SQL.
-    \item \textbf{AI \& Data:} Gemini API, computer vision, RAG, ChromaDB, OpenCV, Pandas, NumPy.
-    \item \textbf{Backend \& Tools:} NestJS, Node.js, React, PostgreSQL, Redis, Docker, Linux, Git, Jest.
-\end{itemize}
+\begin{compactitem}
+  \item \textbf{Languages:} Python, TypeScript/JavaScript, Java, SQL, C/C++
+  \item \textbf{AI and ML:} RAG, Gemini API, ChromaDB, LoRA, scikit-learn, TensorFlow, OpenCV, ONNX Runtime
+  \item \textbf{Data and visualization:} Pandas, NumPy, Matplotlib, PyQt, Redis, PostgreSQL, Power BI, DAX
+  \item \textbf{Development:} Git/GitHub, Jest, REST APIs, React, Node.js, Docker, Linux, AWS S3/EC2
+  \item \textbf{Automation:} Python threading, multiprocessing, concurrent.futures, OCR, Selenium, Playwright
+\end{compactitem}
 \end{small}
-
-\section*{Experience}
+\section*{Relevant Experience}
 \begin{small}
-\noindent\textbf{Software Engineer Intern} \hfill \textit{May 2026 -- Present} \\
+
+\noindent\textbf{Software Engineer Intern} \hfill \textit{May 2026 -- Present} \\*
 \textit{Entrust, Ottawa, ON}
-\begin{itemize}[leftmargin=1.5em, noitemsep, topsep=2pt]
-    \item Delivered day-to-day IDaaS UI updates and backend changes using \textbf{TypeScript}, \textbf{JavaScript}, and \textbf{Java}.
-    \item Built a modular \textbf{Redis} Identity Threat Detection and Response dashboard end-to-end and deployed it across \textbf{hundreds of tenants}, including individual tenants with over \textbf{10 million users}.
-    \item Built a \textbf{Redis} heartbeat that alerted customers within \textbf{5 minutes} of failure; wrote Jest mock and DOM tests to catch regressions.
-\end{itemize}
-
-\noindent\textbf{Support Engineer Intern} \hfill \textit{Sept 2025 -- Dec 2025} \\
+\begin{compactitem}
+  \item Delivered day-to-day IDaaS UI updates and back-end changes using \textbf{TypeScript}, \textbf{JavaScript}, and \textbf{Java} in an Agile team.
+  \item Built a modular Identity Threat Detection and Response dashboard end-to-end on \textbf{Redis}, deployed across hundreds of tenants, including tenants with over \textbf{10 million users}.
+  \item Architected access-controlled \textbf{AWS S3} storage for customer-success records and fast lookup.
+  \item Built a \textbf{Redis}-based heartbeat that alerted customers within 5 minutes of failure.
+  \item Wrote \textbf{Jest} mock and DOM tests to catch regressions before release.
+\end{compactitem}
+\noindent\textbf{Support Engineer Intern} \hfill \textit{Sept 2025 -- Dec 2025} \\*
 \textit{Solace, Canada}
-\begin{itemize}[leftmargin=1.5em, noitemsep, topsep=2pt]
-    \item Diagnosed Solace PubSub+ messaging issues and documented solutions for customers and engineering teams.
-\end{itemize}
-
-\noindent\textbf{Software Developer Intern} \hfill \textit{Jan 2025 -- April 2025} \\
+\begin{compactitem}
+  \item Diagnosed and resolved technical issues for Solace PubSub+ products.
+  \item Wrote knowledge base articles and explained technical solutions to customers and internal teams.
+\end{compactitem}
+\noindent\textbf{Software Developer Intern} \hfill \textit{Jan 2025 -- April 2025} \\*
 \textit{Communications Research Center, Canada}
-\begin{itemize}[leftmargin=1.5em, noitemsep, topsep=2pt]
-    \item Built \textbf{Python/PyQt} research tools and Matplotlib visualizations; optimized data pipelines with multiprocessing.
-    \item Automated script generation, reducing environment setup time by \textbf{98\%} and startup time by \textbf{95\%}.
-\end{itemize}
-\end{small}
+\begin{compactitem}
+  \item Developed cross-platform research tools with \textbf{PyQt} and visualizations for technical reports with \textbf{Matplotlib}.
+  \item Optimized Python data pipelines through parallelization to reduce execution time.
+  \item Automated script generation, reducing setup time by \textbf{98\%} and startup time by \textbf{95\%}.
+\end{compactitem}
+\noindent\textbf{Student Junior Business Analyst} \hfill \textit{May 2024 -- Aug 2024} \\*
+\textit{HR - Infrastructure Canada, Ottawa, ON}
+\begin{compactitem}
+  \item Built interactive \textbf{Power BI} and \textbf{DAX} dashboards for senior directors.
+  \item Cleaned and transformed HR data with \textbf{Power Query}, standardizing formats and handling missing data.
+\end{compactitem}
 
-\section*{Selected AI Projects}
+\end{small}
+\newpage
+\section*{Selected AI and Software Projects}
 \begin{small}
-\noindent\textbf{Raindropticon: Workforce Management \& AI Task Review} \hfill \href{https://www.raindropticon.com}{raindropticon.com}
-\begin{itemize}[leftmargin=1.5em, noitemsep, topsep=2pt]
-    \item Built a full-stack workforce management system with \textbf{NestJS}, \textbf{React}, and \textbf{React Native}.
-    \item Integrated \textbf{Gemini vision} to score task-photo quality, annotate issues, and escalate to managers.
-    \item Implemented \textbf{Redis} retry jobs, bounded task context and image batching, and AI usage tracking.
-\end{itemize}
+\noindent\textbf{NoteSplicer} \hfill \textit{GitHub: \href{https://github.com/Integer-Conversion-Error/Note-Splicer}{Integer-Conversion-Error/Note-Splicer}} \\*
+\textit{RAG, Gemini 2.5, ChromaDB, LoRA}
+\begin{compactitem}
+  \item Developed a retrieval-augmented generation system for processing, organizing, and querying personal notes.
+  \item Transformed unstructured notes into a searchable knowledge base using a persistent \textbf{ChromaDB} vector database and \textbf{Gemini 2.5} answer generation.
+  \item Used \textbf{LoRA} fine-tuning to improve model performance on domain-specific note content.
+\end{compactitem}
+\noindent\textbf{AI Budget Agent} \hfill \textit{GitHub: \href{https://github.com/Integer-Conversion-Error/Budg-It}{Integer-Conversion-Error/Budg-It}} \\*
+\textit{Python, Gemini 2.0, OCR, data visualization}
+\begin{compactitem}
+  \item Developed an AI budgeting web app with \textbf{Python and Gemini 2.0} to help users explore financial scenarios.
+  \item Implemented \textbf{OCR} receipt parsing to extract and categorize expenses, with visualizations of spending habits.
+\end{compactitem}
+\noindent\textbf{Parkopticon} \hfill \textit{GitHub: \href{https://github.com/Integer-Conversion-Error/parkopticon}{Integer-Conversion-Error/parkopticon}} \\*
+\textit{Edge AI, YOLOv8, ESP32-P4, React Native}
+\begin{compactitem}
+  \item Designed an Edge AI Sentinel for vehicle security using \textbf{ESP32-P4} hardware.
+  \item Implemented low-power \textbf{YOLOv8} computer vision pipelines processing mmWave radar and camera feeds.
+  \item Built a \textbf{React Native/Expo} app for crowdsourced parking and enforcement tracking.
+\end{compactitem}
+\noindent\textbf{Put It Down} \hfill \textit{GitHub: \href{https://github.com/Integer-Conversion-Error/put-it-down}{Integer-Conversion-Error/put-it-down}} \\*
+\textit{Python, MediaPipe, OpenCV, Tkinter, multithreading}
+\begin{compactitem}
+  \item Built a desktop focus monitor combining computer vision with operating-system activity monitoring.
+  \item Implemented real-time head pose estimation with \textbf{OpenCV} and vector math, using a multithreaded \textbf{Tkinter} interface to track window activity.
+\end{compactitem}
+\noindent\textbf{Hugging Stocks} \hfill \textit{GitHub: \href{https://github.com/Integer-Conversion-Error/Hugging-Stocks}{Integer-Conversion-Error/Hugging-Stocks}} \\*
+\textit{Python, NLP, sentiment analysis, time-series modeling}
+\begin{compactitem}
+  \item Developed Python tools combining news/GDELT sentiment analysis, external financial data, and \textbf{Hidden Markov Models} to explore market states and patterns.
+\end{compactitem}
 
-\noindent\textbf{Notesplicer: RAG Knowledge Base} \hfill \href{https://github.com/Integer-Conversion-Error/Note-Splicer}{GitHub}
-\begin{itemize}[leftmargin=1.5em, noitemsep, topsep=2pt]
-    \item Built a \textbf{ChromaDB} vector store for semantic search and integrated \textbf{Gemini} to answer questions from retrieved notes.
-\end{itemize}
-
-\noindent\textbf{ParkOpticon: Smart Parking \& Edge AI Sentinel} \hfill \href{https://github.com/Integer-Conversion-Error/parkopticon}{GitHub}
-\begin{itemize}[leftmargin=1.5em, noitemsep, topsep=2pt]
-    \item Designed an \textbf{ESP32-P4} vehicle-security system with a React Native companion app.
-\end{itemize}
 \end{small}
+\section*{Additional Experience}
+\begin{small}
+\noindent\textbf{Technical Support Officer} \hfill \textit{Jan 2020 -- Present} \\*
+\textit{Raindrop Janitorial Services Corp., Ottawa, ON}
+\begin{compactitem}
+  \item Resolved hardware, software, and network issues for head office and maintained the company website using PHP, HTML/CSS, and \textbf{JavaScript}.
+  \item Developing \textbf{\href{https://github.com/Integer-Conversion-Error/Raindropticon}{Raindropticon}}, an internal workforce management system using \textbf{React and Node.js} for employee scheduling and task management.
+  \item Integrated \textbf{Gemini vision} into a \textbf{NestJS/GraphQL} backend to review task-completion photos, generate structured quality scores and issue annotations, and route uncertain results to managers.
+  \item Built retryable \textbf{Redis}-backed AI review jobs, bounded task-context prompts, image batching, and AI usage tracking.
+\end{compactitem}
+
+\end{small}
+\section*{Coursework and Recognition}
+\begin{small}
+\textbf{Selected coursework:} Data Structures and Algorithms, Databases, Software Quality Assurance, Operating Systems, Computer Architecture, Advanced C++ Programming.\par
+\vspace{3pt}
+\noindent\textbf{Hack The Hill II:} Winner of the Ross Video FPGA Challenge (2024).\par
+\vspace{3pt}
+\noindent\textbf{Languages:} Native English and Turkish; intermediate French.
+\end{small}
+\vfill
 \end{document}
