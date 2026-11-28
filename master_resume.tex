@@ -10,7 +10,12 @@
 % Reduce spacing around section titles
 \titlespacing*{\section}{0pt}{1.5ex plus 1ex minus .2ex}{1.0ex plus .2ex}
 
-\renewcommand{\baselinestretch}{1.1}
+\renewcommand{\baselinestretch}{1.05}
+\setlength{\emergencystretch}{3em}
+\renewcommand{\labelitemi}{$\bullet$}
+\input{glyphtounicode}
+\pdfgentounicode=1
+\hypersetup{pdftitle={Esad Kaya -- Master Resume},pdfauthor={Esad Kaya}}
 
 \begin{document}
 
@@ -57,12 +62,12 @@
 \begin{small}
 \begin{compactitem}
     \item \textbf{Languages:} Python, Java, JavaScript/TypeScript, C/C++, PHP, Lisp (Racket), SQL, DAX, Rust, Go
-    \item \textbf{Libraries / Tools:} NumPy, Pandas, Matplotlib, Scikit-Learn, TensorFlow, ONNX Runtime, OpenCV, RKNN Toolkit, PyQt, BeautifulSoup, Selenium, Playwright, Firebase, Supabase, PostgreSQL (incl.\ PostGIS), Redis, Power BI
-    \item \textbf{Web Development:} Flask, HTML/CSS, XML, JavaScript (ES6+), React, TypeScript, Node.js, NestJS, RESTful APIs, GraphQL
-    \item \textbf{Data Science \& AI:} NLP, Machine Learning, Time-Series Analysis, Edge AI (quantized CV models, ONNX), Data Visualization, Web Scraping, Large-Scale Data Processing
-    \item \textbf{DevOps \& Parallelization:} \texttt{concurrent.futures}, Threading, Multiprocessing, Docker, Git/GitHub, API Integrations, Cloud Services (AWS EC2, Cloudflare, Firebase, Gemini API), Linux shell scripting
+    \item \textbf{Libraries / Tools:} NumPy, Pandas, Matplotlib, Scikit-Learn, TensorFlow, PyTorch/PEFT, ONNX Runtime, OpenCV, RKNN Toolkit, PyQt, BeautifulSoup, Selenium, Playwright, Firebase, Supabase, Prisma, PostgreSQL/PostGIS, SQLite, Redis/BullMQ, ChromaDB, Power BI
+    \item \textbf{Web Development:} Flask, HTML/CSS, XML, JavaScript (ES6+), React, React Native/Expo, TypeScript, Node.js, NestJS, Express, FastAPI, Go/Gin, Rust/Axum, Vite, RESTful APIs, GraphQL, WebSockets, Server-Sent Events
+    \item \textbf{Data Science \& AI:} NLP, Machine Learning, RAG, LoRA Fine-Tuning, LLM Tool Use, Gemini/OpenRouter, Edge AI (INT8 models, ONNX), Synthetic Training Data, Time-Series Analysis, Data Visualization, Web Scraping, Large-Scale Data Processing
+    \item \textbf{DevOps \& Parallelization:} \texttt{concurrent.futures}, Threading, Multiprocessing, Async I/O, Celery, Docker Compose, Git/GitHub Actions, Mobile CI/CD, Linux/systemd, Caddy/nginx, API Integrations, Cloud Services (AWS EC2/S3, Cloudflare, Firebase, Gemini API), S3-Compatible Storage, Linux Shell Scripting
     \item \textbf{Operating Systems:} Windows, Linux (Ubuntu/Debian), macOS
-    \item \textbf{Embedded Systems \& Hardware:} ESP32-P4, Arduino, Sensors (mmWave, accelerometer, GPS), LTE modems, FPGA (Quartus), PCB Design (KiCAD), CAD (SolidWorks)
+    \item \textbf{Embedded Systems \& Hardware:} ESP32-S3/P4, ESP32-WROVER-E, ESP-IDF/FreeRTOS, Arduino, Camera/Sensor Integration (mmWave, accelerometer, GPS), LTE Modems, FPGA (Quartus), PCB Design (KiCad), CAD (SolidWorks)
     \item \textbf{Other:} OCR, Financial Data Analysis, Agile Development, UML Diagrams, Edge-to-Cloud System Architecture
 \end{compactitem}
 
@@ -129,64 +134,136 @@
 \section*{Projects}
 \begin{small}
 
-\Needspace{5\baselineskip}
-\noindent\textbf{Raindropticon: Workforce Management System} \hfill \textit{(Private Production-Grade Project) $|$ \href{https://www.raindropticon.com}{www.raindropticon.com}}
+\Needspace{8\baselineskip}
+\noindent\textbf{Raindropticon: Workforce Management System} \hfill \textit{Private project $|$ \href{https://www.raindropticon.com}{Website}}
 \begin{compactitem}
-    \item Developed a full-stack monorepo solution (NestJS, React 19, React Native) for managing distributed cleaning workforces.
-    \item Engineered a \textbf{geospatial engine} using \textbf{PostGIS} for sub-meter accurate geofence validation, preventing false clock-ins.
-    \item Integrated \textbf{Gemini vision} to score task-photo quality, annotate issues, and escalate to managers; implemented \textbf{Redis} retry jobs, bounded task context and image batching, and AI usage tracking.
-    \item Built a cross-platform mobile app with \textbf{battery-aware} background tracking native modules.
+    \item Built a workforce-management monorepo with \textbf{NestJS, GraphQL, Prisma/PostGIS, React, and React Native/Expo} for scheduling, attendance, field checklists, client portals, and organization-scoped access.
+    \item Implemented \textbf{Shift Buddy}, an English/Turkish assistant that converts reviewed text or voice input into shifts, weekly schedules, checklists, and photo requirements; guarded creation with revision checks, transactional commits, and retry receipts.
+    \item Added organization-specific \textbf{Gemini/OpenRouter} providers for scheduling and photo-quality review, with \textbf{Redis/BullMQ} jobs, human-review escalation, and usage limits.
+    \item Implemented GPS-validated attendance and encrypted offline location uploads with session-ownership checks, bounded capture windows, interruption recovery, and manager review of flagged punches.
+    \item Added private photo storage through a common \textbf{MinIO, Cloudflare R2, and Backblaze B2} interface with access-controlled downloads.
+    \item Automated signed mobile builds, release versioning, internal testing, and OTA publication; added browser, API, and Android/Maestro verification.
 \end{compactitem}
 
-\Needspace{5\baselineskip}
-\noindent\textbf{Parkopticon: Smart Parking \& Edge AI Sentinel} \hfill \textit{GitHub: \href{https://github.com/Integer-Conversion-Error/parkopticon}{Integer-Conversion-Error/parkopticon}}
+\Needspace{8\baselineskip}
+\noindent\textbf{Park Opticon: Crowdsourced Parking Application} \hfill \textit{\href{https://github.com/Integer-Conversion-Error/Park-Opticon}{GitHub}}
 \begin{compactitem}
-    \item Developed a cross-platform mobile app (\textbf{React Native/Expo}) for crowdsourced real-time parking and enforcement tracking.
-    \item Designed an \textbf{Edge AI Sentinel} system using \textbf{ESP32-P4} nodes for vehicle security.
-    \item Implemented \textbf{low-power computer vision} pipelines (YOLOv8) processing mmWave radar and camera feeds.
-    \item Engineered a distributed IoT mesh for 360$^{\circ}$ monitoring with \textless 50Wh overnight power consumption.
+    \item Built a \textbf{React Native/Expo} app with a \textbf{Go/Gin API, PostGIS database, and React/Vite admin portal} for parking sessions, crowdsourced enforcement reports, and nearby map feeds.
+    \item Implemented durable enforcement alerts using transactional database jobs, \texttt{FOR UPDATE SKIP LOCKED}, spatial indexes, idempotent notifications, and retryable \textbf{Expo push} delivery.
+    \item Added rotating refresh-token authentication, MFA-protected administration, and parking-session reconciliation after outages and restarts, with API/mobile/PostGIS integration coverage.
 \end{compactitem}
 
-\Needspace{5\baselineskip}
-\noindent\textbf{Put It Down: AI Focus \& Distraction Monitor} \hfill \textit{GitHub: \href{https://github.com/Integer-Conversion-Error/put-it-down}{Integer-Conversion-Error/put-it-down}}
+\Needspace{8\baselineskip}
+\noindent\textbf{QuantumLoop: Agentic Quantum Optimization} \hfill \textit{\href{https://github.com/Integer-Conversion-Error/hack-the-nest}{GitHub}}
+\begin{compactitem}
+    \item Co-developed a Hack the Nest optimization platform; built the \textbf{Gemini planning loop} and integrated it with an interactive fleet-dispatch dashboard.
+    \item Implemented a staged \textbf{Python} workflow for prompt interpretation, grounded planning, solver generation, testing, and independent verification, with resumable workspaces and review artifacts.
+    \item Integrated \textbf{Gemini/OpenRouter} through structured-output and tool interfaces, with per-stage model selection, bounded retries, and token/cost tracking.
+    \item Connected \textbf{QAOA-based EV scheduling} to scenario controls and quantum/classical route replay using \textbf{Leaflet, OpenStreetMap, and OSRM}.
+\end{compactitem}
+
+\Needspace{8\baselineskip}
+\noindent\textbf{ParkOpticon: Embedded Vehicle Detection Pipeline} \hfill \textit{\href{https://github.com/Integer-Conversion-Error/seg-4180-project}{GitHub}}
+\begin{compactitem}
+    \item Built a \textbf{Python} vehicle-detection dataset pipeline using Street View backgrounds, synthetic image augmentation, automatic bounding-box labels, and a \textbf{Flask} human-review interface.
+    \item Implemented panorama-grouped train/validation/test splits, class-coverage checks, and rejected-sample exclusion to reduce dataset leakage.
+    \item Integrated \textbf{ESPDet} training, \textbf{ONNX} export, and \textbf{INT8 quantization} for camera inference on \textbf{ESP32-S3} using \textbf{ESP-IDF/ESP-DL}.
+    \item Added an on-device MJPEG dashboard with detection overlays, inference latency/FPS, camera health, and chip-temperature telemetry.
+\end{compactitem}
+
+\Needspace{8\baselineskip}
+\noindent\textbf{Media Monitor: Real-Time Server Observability} \hfill \textit{Private project}
+\begin{compactitem}
+    \item Built a \textbf{Python/FastAPI} service and responsive dashboard combining Linux host metrics, Docker container resource usage, storage health, and media-service status.
+    \item Implemented asynchronous collectors with independent refresh intervals and \textbf{Server-Sent Events}, keeping slow or unavailable integrations from blocking dashboard updates.
+    \item Automated \textbf{Docker} deployments with isolated candidate builds, health checks, systemd scheduling, deployment markers, and guarded rollback that preserves local edits.
+\end{compactitem}
+
+\Needspace{8\baselineskip}
+\noindent\textbf{Legend Flooring: Product Catalogue \& Quote Platform} \hfill \textit{Private repository $|$ \href{https://legendflooring.ca}{Website}}
+\begin{compactitem}
+    \item Built and deployed a \textbf{TypeScript/Vite} storefront with an \textbf{Express/SQLite} backend for product browsing, saved shortlists, quote requests, and administrative workflows.
+    \item Automated supplier-catalogue synchronization with idempotent scrapers, content-based change detection, image processing, and lifecycle handling for removed or reappearing products.
+    \item Implemented \textbf{Gemini-assisted PDF imports} with SKU/fuzzy product matching, promotion-date checks, and administrative review before catalogue updates.
+    \item Added transactional quote persistence and an email outbox; deployed with \textbf{Docker Compose, Caddy, nginx, and GitHub Actions}.
+\end{compactitem}
+
+\Needspace{8\baselineskip}
+\noindent\textbf{Home Security Node: Embedded Camera \& Recording Prototype} \hfill \textit{Private prototype}
+\begin{compactitem}
+    \item Developed \textbf{ESP32-WROVER-E/OV3660} firmware that streams VGA JPEG frames and device telemetry over \textbf{WebSockets} using PlatformIO and Arduino.
+    \item Built a \textbf{TypeScript/Bun/Hono} camera hub to distribute live frames, preserve browser-viewer connections across device reconnects, and monitor memory, uptime, signal strength, and frame rate.
+    \item Implemented per-camera \textbf{FFmpeg H.264/MP4} recording with rotating video chunks, telemetry sidecars, and configurable retention.
+\end{compactitem}
+
+\Needspace{8\baselineskip}
+\noindent\textbf{Home Intercom: LAN Audio Hub \& PCB Prototype} \hfill \textit{Private prototype}
+\begin{compactitem}
+    \item Implemented a Dockerized \textbf{Node.js} intercom hub separating \textbf{WebSocket} room control from \textbf{UDP} audio forwarding, with direct-room and broadcast modes.
+    \item Added room registration, heartbeats, online/offline status, and muted/low-volume warnings.
+    \item Designed an \textbf{ESP32-S3} carrier schematic and PCB component-placement prototype in \textbf{KiCad}, integrating microphone/amplifier modules, an OLED display, push-to-talk buttons, and rotary volume control.
+\end{compactitem}
+
+\Needspace{8\baselineskip}
+\noindent\textbf{Home Media Server: Media Management \& Streaming Console} \hfill \textit{Private project}
+\begin{compactitem}
+    \item Built a \textbf{Node.js/Express} console integrating qBittorrent and Prowlarr APIs for search, download management, and real-time status.
+    \item Implemented a unified library across multiple storage roots, directory operations, and configurable download destinations.
+    \item Added browser streaming with \textbf{HTTP byte-range responses} and media-root path validation; configured Linux services and DLNA streaming for local devices.
+\end{compactitem}
+
+\Needspace{8\baselineskip}
+\noindent\textbf{SEO Checker: Search Ranking Analytics} \hfill \textit{\href{https://github.com/Integer-Conversion-Error/seo-checker}{GitHub}}
+\begin{compactitem}
+    \item Built a \textbf{Node.js/Puppeteer} tool to track organic search rankings, sponsored listings, map results, and AI Overview presence across configurable search terms.
+    \item Persisted historical runs in \textbf{SQLite} and built an \textbf{Express/Chart.js} dashboard with date/keyword filters, ranking trends, and top-gainer/loser comparisons.
+    \item Added browser-triggered checks, live process output, keyword management, and notifications for manual CAPTCHA resolution.
+\end{compactitem}
+
+\Needspace{8\baselineskip}
+\noindent\textbf{Cuely: AI Social Skills Learning App} \hfill \textit{\href{https://github.com/Integer-Conversion-Error/uottahack-8}{GitHub}}
+\begin{compactitem}
+    \item Co-developed a \textbf{Next.js/React and Express/TypeScript} learning app with \textbf{MongoDB}-backed lessons, progress tracking, and achievements.
+    \item Integrated \textbf{Gemini}-generated lesson scenarios and images with \textbf{ElevenLabs} speech synthesis, structured schemas, background lesson generation, and retry handling.
+\end{compactitem}
+
+\Needspace{8\baselineskip}
+\noindent\textbf{Put It Down: AI Focus \& Distraction Monitor} \hfill \textit{\href{https://github.com/Integer-Conversion-Error/Put-It-Down}{GitHub}}
 \begin{compactitem}
     \item Developed a desktop application combining \textbf{computer vision} (MediaPipe) and \textbf{OS monitoring} to quantify user focus.
     \item Implemented real-time \textbf{head pose estimation} to detect distractions (e.g., looking at phone) using \textbf{OpenCV} and vector math.
     \item Built a responsive \textbf{Tkinter GUI} utilizing \textbf{multithreading} to maintain high frame rates while tracking window activity.
-    \item Designed configurable tracking algorithms to correlate gaze direction with active application states for precise metrics.
+    \item Added live calibration of pitch thresholds, temporal smoothing, and detection timing, with persistent configuration and application exclusion lists.
 \end{compactitem}
 
-\Needspace{5\baselineskip}
-\noindent\textbf{AutoTrader Web Scraping Application} \hfill \textit{GitHub: \href{https://github.com/Integer-Conversion-Error/AutoScraper}{Integer-Conversion-Error/AutoScraper}}
+\Needspace{8\baselineskip}
+\noindent\textbf{AutoTrader Web Scraping Application} \hfill \textit{\href{https://github.com/Integer-Conversion-Error/AutoScraper}{GitHub}}
 \begin{compactitem}
     \item Developed a Python/Flask web app to automate AutoTrader.ca vehicle searches with advanced filtering.
-    \item Implemented \textbf{concurrent scraping} (`concurrent.futures`) and \textbf{persistent storage} of search criteria/results using \textbf{Firebase}.
+    \item Implemented \textbf{concurrent scraping} (\texttt{concurrent.futures}) and persistent storage of search criteria/results using \textbf{Firebase}.
     \item Integrated \textbf{AI analysis} for listing reliability, pricing insights, and negotiation points via Google Custom Search API.
+    \item Built a \textbf{Rust/Axum/Tokio} scraping backend with bounded concurrent detail fetching, exponential retries for rate limiting, structured HTML/JSON extraction, and CSV export.
+    \item Added \textbf{Celery/Redis} background scraping and progress reporting alongside the Python application.
 \end{compactitem}
 
-\newpage
-\noindent\textbf{Kaya-Auto: Autotrader-like Web Application} \hfill \textit{GitHub: \href{https://github.com/Integer-Conversion-Error/Kaya-Auto}{Integer-Conversion-Error/Kaya-Auto}}
+\Needspace{8\baselineskip}
+\noindent\textbf{Kaya-Auto: Vehicle Marketplace} \hfill \textit{Private project}
 \begin{compactitem}
-    \item Developed a comprehensive web application similar to Autotrader for vehicle buying/selling.
-    \item Implemented distinct user roles (Customer, Private Seller, Dealer, Admin) and robust backend (Node.js/Express.js) and dynamic frontend (React/Vite).
-    \item Designed and integrated a sponsored listings feature with payment gateway (Stripe/PayPal) and automated expiry management.
-    \item Structured a PostgreSQL database schema, including detailed UML diagrams for data modeling.
+    \item Developed a vehicle buying/selling application with \textbf{React/Vite}, \textbf{Node.js/Express}, and customer, private-seller, dealer, and administrator roles.
+    \item Implemented dealership membership, listing shortlists/reporting, vehicle/dealer view analytics, and \textbf{Playwright} user-signup automation.
+    \item Designed a normalized \textbf{PostgreSQL} schema for vehicle catalogues, dealership accounts, sponsored listings, and transaction tracking, with UML data models.
 \end{compactitem}
 
-\Needspace{5\baselineskip}
-\noindent\textbf{Notesplicer: Note Summarization and RAG System} \hfill \textit{GitHub: \href{https://github.com/Integer-Conversion-Error/Note-Splicer}{Integer-Conversion-Error/Note-Splicer}}
+\Needspace{8\baselineskip}
+\noindent\textbf{Notesplicer: Note Summarization and RAG System} \hfill \textit{\href{https://github.com/Integer-Conversion-Error/note-splicer}{GitHub}}
 \begin{compactitem}
-    \item Developed an AI system for processing, organizing, and querying personal notes using Retrieval-Augmented Generation (RAG).
-    \item Transformed unstructured text notes into a structured, searchable knowledge base with generative AI.
-    \item Built a persistent ChromaDB vector database for efficient semantic search and information retrieval.
-    \item Implemented RAG with Gemini 2.5 for coherent answer generation from notes.
-    \item Used LoRA fine-tuning to enhance model performance on domain-specific note content.
+    \item Developed an AI system for organizing and querying personal notes using \textbf{Retrieval-Augmented Generation (RAG)} and a \textbf{Streamlit} interface.
+    \item Built a persistent \textbf{ChromaDB} knowledge base with \textbf{Sentence Transformers} embeddings for semantic search, using \textbf{LiteLLM/Gemini} to generate answers from retrieved notes.
+    \item Implemented a quantized \textbf{PyTorch/PEFT LoRA} fine-tuning pipeline for DeepSeek-R1-Distill-Qwen-1.5B on note-derived training data.
 \end{compactitem}
 
-
-
-\Needspace{5\baselineskip}
-\noindent\textbf{AI Budget Agent Web App} \hfill \textit{GitHub: \href{https://github.com/Integer-Conversion-Error/Budg-It}{Integer-Conversion-Error/Budg-It}}
+\Needspace{8\baselineskip}
+\noindent\textbf{AI Budget Agent Web App} \hfill \textit{\href{https://github.com/Integer-Conversion-Error/Budg-It}{GitHub}}
 \begin{compactitem}
     \item Developed an \textbf{AI-driven} budgeting tool using \textbf{Gemini 2.0} and Python to assist users in managing financial scenarios.
     \item Implemented \textbf{receipt parsing} with \textbf{OCR} to automatically extract and categorize expenses.
@@ -194,8 +271,8 @@
     \item Integrated data visualization to provide users with clear insights into their spending habits.
 \end{compactitem}
 
-\Needspace{5\baselineskip}
-\noindent\textbf{Hugging-Stocks: Stock Market Analysis Tools} \hfill \textit{GitHub: \href{https://github.com/Integer-Conversion-Error/Hugging-Stocks}{Integer-Conversion-Error/Hugging-Stocks}}
+\Needspace{8\baselineskip}
+\noindent\textbf{Hugging-Stocks: Stock Market Analysis Tools} \hfill \textit{Private project}
 \begin{compactitem}
     \item Developed Python tools applying \textbf{ML} for stock market insights, exploring sentiment analysis, time series modeling, and external data integration.
     \item Implemented \textbf{sentiment analysis} (\textbf{NLP} on news/GDELT) and \textbf{Hidden Markov Models (HMMs)} for \textbf{time series analysis} to identify market states/patterns.

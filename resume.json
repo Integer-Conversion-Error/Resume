@@ -51,6 +51,7 @@
             "Matplotlib",
             "Scikit-Learn",
             "TensorFlow",
+            "PyTorch/PEFT",
             "ONNX Runtime",
             "OpenCV",
             "RKNN Toolkit",
@@ -60,8 +61,11 @@
             "Playwright",
             "Firebase",
             "Supabase",
-            "PostgreSQL (incl. PostGIS)",
-            "Redis",
+            "Prisma",
+            "PostgreSQL/PostGIS",
+            "SQLite",
+            "Redis/BullMQ",
+            "ChromaDB",
             "Power BI"
         ],
         "web_development": [
@@ -70,17 +74,30 @@
             "XML",
             "JavaScript (ES6+)",
             "React",
+            "React Native/Expo",
             "TypeScript",
             "Node.js",
             "NestJS",
+            "Express",
+            "FastAPI",
+            "Go/Gin",
+            "Rust/Axum",
+            "Vite",
             "RESTful APIs",
-            "GraphQL"
+            "GraphQL",
+            "WebSockets",
+            "Server-Sent Events"
         ],
         "data_science_ai": [
             "NLP",
             "Machine Learning",
+            "RAG",
+            "LoRA Fine-Tuning",
+            "LLM Tool Use",
+            "Gemini/OpenRouter",
+            "Edge AI (INT8 models, ONNX)",
+            "Synthetic Training Data",
             "Time-Series Analysis",
-            "Edge AI (quantized CV models, ONNX)",
             "Data Visualization",
             "Web Scraping",
             "Large-Scale Data Processing"
@@ -89,11 +106,17 @@
             "concurrent.futures",
             "Threading",
             "Multiprocessing",
-            "Docker",
-            "Git/GitHub",
+            "Async I/O",
+            "Celery",
+            "Docker Compose",
+            "Git/GitHub Actions",
+            "Mobile CI/CD",
+            "Linux/systemd",
+            "Caddy/nginx",
             "API Integrations",
-            "Cloud Services (AWS EC2, Cloudflare, Firebase, Gemini API)",
-            "Linux shell scripting"
+            "Cloud Services (AWS EC2/S3, Cloudflare, Firebase, Gemini API)",
+            "S3-Compatible Storage",
+            "Linux Shell Scripting"
         ],
         "operating_systems": [
             "Windows",
@@ -101,12 +124,14 @@
             "macOS"
         ],
         "embedded_hardware": [
-            "ESP32-P4",
+            "ESP32-S3/P4",
+            "ESP32-WROVER-E",
+            "ESP-IDF/FreeRTOS",
             "Arduino",
-            "Sensors (mmWave, accelerometer, GPS)",
-            "LTE modems",
+            "Camera/Sensor Integration (mmWave, accelerometer, GPS)",
+            "LTE Modems",
             "FPGA (Quartus)",
-            "PCB Design (KiCAD)",
+            "PCB Design (KiCad)",
             "CAD (SolidWorks)"
         ],
         "other": [
@@ -184,34 +209,118 @@
     "projects": [
         {
             "name": "Raindropticon: Workforce Management System",
-            "status": "Private Production-Grade Project",
             "link": "https://www.raindropticon.com",
+            "status": "Private project",
             "highlights": [
-                "Developed and deployed a full-stack monorepo solution (NestJS, React 19, React Native) for managing distributed cleaning workforces.",
-                "Engineered a geospatial engine using PostGIS for sub-meter accurate geofence validation, preventing false clock-ins.",
-                "Integrated Gemini vision to score task-photo quality, annotate issues, and escalate to managers; implemented Redis retry jobs, bounded task context and image batching, and AI usage tracking.",
-                "Built a cross-platform mobile app with battery-aware background tracking native modules.",
-                "Established a resilient CI/CD pipeline with automated Unit & E2E testing, ensuring reliable production deployments."
+                "Built a workforce-management monorepo with NestJS, GraphQL, Prisma/PostGIS, React, and React Native/Expo for scheduling, attendance, field checklists, client portals, and organization-scoped access.",
+                "Implemented Shift Buddy, an English/Turkish assistant that converts reviewed text or voice input into shifts, weekly schedules, checklists, and photo requirements; guarded creation with revision checks, transactional commits, and retry receipts.",
+                "Added organization-specific Gemini/OpenRouter providers for scheduling and photo-quality review, with Redis/BullMQ jobs, human-review escalation, and usage limits.",
+                "Implemented GPS-validated attendance and encrypted offline location uploads with session-ownership checks, bounded capture windows, interruption recovery, and manager review of flagged punches.",
+                "Added private photo storage through a common MinIO, Cloudflare R2, and Backblaze B2 interface with access-controlled downloads.",
+                "Automated signed mobile builds, release versioning, internal testing, and OTA publication; added browser, API, and Android/Maestro verification."
             ]
         },
         {
-            "name": "Parkopticon: Smart Parking & Edge AI Sentinel",
-            "github": "https://github.com/Integer-Conversion-Error/parkopticon",
+            "name": "Park Opticon: Crowdsourced Parking Application",
+            "github": "https://github.com/Integer-Conversion-Error/Park-Opticon",
             "highlights": [
-                "Developed a cross-platform mobile app (React Native/Expo) for crowdsourced real-time parking and enforcement tracking.",
-                "Designed an Edge AI Sentinel system using ESP32-P4 nodes for vehicle security.",
-                "Implemented low-power computer vision pipelines (YOLOv8) processing mmWave radar and camera feeds.",
-                "Engineered a distributed IoT mesh for 360° monitoring with < 50Wh overnight power consumption."
+                "Built a React Native/Expo app with a Go/Gin API, PostGIS database, and React/Vite admin portal for parking sessions, crowdsourced enforcement reports, and nearby map feeds.",
+                "Implemented durable enforcement alerts using transactional database jobs, FOR UPDATE SKIP LOCKED, spatial indexes, idempotent notifications, and retryable Expo push delivery.",
+                "Added rotating refresh-token authentication, MFA-protected administration, and parking-session reconciliation after outages and restarts, with API/mobile/PostGIS integration coverage."
+            ]
+        },
+        {
+            "name": "QuantumLoop: Agentic Quantum Optimization",
+            "github": "https://github.com/Integer-Conversion-Error/hack-the-nest",
+            "highlights": [
+                "Co-developed a Hack the Nest optimization platform; built the Gemini planning loop and integrated it with an interactive fleet-dispatch dashboard.",
+                "Implemented a staged Python workflow for prompt interpretation, grounded planning, solver generation, testing, and independent verification, with resumable workspaces and review artifacts.",
+                "Integrated Gemini/OpenRouter through structured-output and tool interfaces, with per-stage model selection, bounded retries, and token/cost tracking.",
+                "Connected QAOA-based EV scheduling to scenario controls and quantum/classical route replay using Leaflet, OpenStreetMap, and OSRM."
+            ]
+        },
+        {
+            "name": "ParkOpticon: Embedded Vehicle Detection Pipeline",
+            "github": "https://github.com/Integer-Conversion-Error/seg-4180-project",
+            "highlights": [
+                "Built a Python vehicle-detection dataset pipeline using Street View backgrounds, synthetic image augmentation, automatic bounding-box labels, and a Flask human-review interface.",
+                "Implemented panorama-grouped train/validation/test splits, class-coverage checks, and rejected-sample exclusion to reduce dataset leakage.",
+                "Integrated ESPDet training, ONNX export, and INT8 quantization for camera inference on ESP32-S3 using ESP-IDF/ESP-DL.",
+                "Added an on-device MJPEG dashboard with detection overlays, inference latency/FPS, camera health, and chip-temperature telemetry."
+            ]
+        },
+        {
+            "name": "Media Monitor: Real-Time Server Observability",
+            "status": "Private project",
+            "highlights": [
+                "Built a Python/FastAPI service and responsive dashboard combining Linux host metrics, Docker container resource usage, storage health, and media-service status.",
+                "Implemented asynchronous collectors with independent refresh intervals and Server-Sent Events, keeping slow or unavailable integrations from blocking dashboard updates.",
+                "Automated Docker deployments with isolated candidate builds, health checks, systemd scheduling, deployment markers, and guarded rollback that preserves local edits."
+            ]
+        },
+        {
+            "name": "Legend Flooring: Product Catalogue & Quote Platform",
+            "link": "https://legendflooring.ca",
+            "status": "Private repository",
+            "highlights": [
+                "Built and deployed a TypeScript/Vite storefront with an Express/SQLite backend for product browsing, saved shortlists, quote requests, and administrative workflows.",
+                "Automated supplier-catalogue synchronization with idempotent scrapers, content-based change detection, image processing, and lifecycle handling for removed or reappearing products.",
+                "Implemented Gemini-assisted PDF imports with SKU/fuzzy product matching, promotion-date checks, and administrative review before catalogue updates.",
+                "Added transactional quote persistence and an email outbox; deployed with Docker Compose, Caddy, nginx, and GitHub Actions."
+            ]
+        },
+        {
+            "name": "Home Security Node: Embedded Camera & Recording Prototype",
+            "status": "Private prototype",
+            "highlights": [
+                "Developed ESP32-WROVER-E/OV3660 firmware that streams VGA JPEG frames and device telemetry over WebSockets using PlatformIO and Arduino.",
+                "Built a TypeScript/Bun/Hono camera hub to distribute live frames, preserve browser-viewer connections across device reconnects, and monitor memory, uptime, signal strength, and frame rate.",
+                "Implemented per-camera FFmpeg H.264/MP4 recording with rotating video chunks, telemetry sidecars, and configurable retention."
+            ]
+        },
+        {
+            "name": "Home Intercom: LAN Audio Hub & PCB Prototype",
+            "status": "Private prototype",
+            "highlights": [
+                "Implemented a Dockerized Node.js intercom hub separating WebSocket room control from UDP audio forwarding, with direct-room and broadcast modes.",
+                "Added room registration, heartbeats, online/offline status, and muted/low-volume warnings.",
+                "Designed an ESP32-S3 carrier schematic and PCB component-placement prototype in KiCad, integrating microphone/amplifier modules, an OLED display, push-to-talk buttons, and rotary volume control."
+            ]
+        },
+        {
+            "name": "Home Media Server: Media Management & Streaming Console",
+            "status": "Private project",
+            "highlights": [
+                "Built a Node.js/Express console integrating qBittorrent and Prowlarr APIs for search, download management, and real-time status.",
+                "Implemented a unified library across multiple storage roots, directory operations, and configurable download destinations.",
+                "Added browser streaming with HTTP byte-range responses and media-root path validation; configured Linux services and DLNA streaming for local devices."
+            ]
+        },
+        {
+            "name": "SEO Checker: Search Ranking Analytics",
+            "github": "https://github.com/Integer-Conversion-Error/seo-checker",
+            "highlights": [
+                "Built a Node.js/Puppeteer tool to track organic search rankings, sponsored listings, map results, and AI Overview presence across configurable search terms.",
+                "Persisted historical runs in SQLite and built an Express/Chart.js dashboard with date/keyword filters, ranking trends, and top-gainer/loser comparisons.",
+                "Added browser-triggered checks, live process output, keyword management, and notifications for manual CAPTCHA resolution."
+            ]
+        },
+        {
+            "name": "Cuely: AI Social Skills Learning App",
+            "github": "https://github.com/Integer-Conversion-Error/uottahack-8",
+            "highlights": [
+                "Co-developed a Next.js/React and Express/TypeScript learning app with MongoDB-backed lessons, progress tracking, and achievements.",
+                "Integrated Gemini-generated lesson scenarios and images with ElevenLabs speech synthesis, structured schemas, background lesson generation, and retry handling."
             ]
         },
         {
             "name": "Put It Down: AI Focus & Distraction Monitor",
-            "github": "https://github.com/Integer-Conversion-Error/put-it-down",
+            "github": "https://github.com/Integer-Conversion-Error/Put-It-Down",
             "highlights": [
                 "Developed a desktop application combining computer vision (MediaPipe) and OS monitoring to quantify user focus.",
                 "Implemented real-time head pose estimation to detect distractions (e.g., looking at phone) using OpenCV and vector math.",
                 "Built a responsive Tkinter GUI utilizing multithreading to maintain high frame rates while tracking window activity.",
-                "Designed configurable tracking algorithms to correlate gaze direction with active application states for precise metrics."
+                "Added live calibration of pitch thresholds, temporal smoothing, and detection timing, with persistent configuration and application exclusion lists."
             ]
         },
         {
@@ -220,19 +329,48 @@
             "highlights": [
                 "Developed a Python/Flask web app to automate AutoTrader.ca vehicle searches with advanced filtering.",
                 "Implemented concurrent scraping (concurrent.futures) and persistent storage of search criteria/results using Firebase.",
-                "Integrated AI analysis for listing reliability, pricing insights, and negotiation points via Google Custom Search API."
+                "Integrated AI analysis for listing reliability, pricing insights, and negotiation points via Google Custom Search API.",
+                "Built a Rust/Axum/Tokio scraping backend with bounded concurrent detail fetching, exponential retries for rate limiting, structured HTML/JSON extraction, and CSV export.",
+                "Added Celery/Redis background scraping and progress reporting alongside the Python application."
+            ]
+        },
+        {
+            "name": "Kaya-Auto: Vehicle Marketplace",
+            "status": "Private project",
+            "highlights": [
+                "Developed a vehicle buying/selling application with React/Vite, Node.js/Express, and customer, private-seller, dealer, and administrator roles.",
+                "Implemented dealership membership, listing shortlists/reporting, vehicle/dealer view analytics, and Playwright user-signup automation.",
+                "Designed a normalized PostgreSQL schema for vehicle catalogues, dealership accounts, sponsored listings, and transaction tracking, with UML data models."
             ]
         },
         {
             "name": "Notesplicer: Note Summarization and RAG System",
-            "github": "https://github.com/Integer-Conversion-Error/Note-Splicer",
+            "github": "https://github.com/Integer-Conversion-Error/note-splicer",
             "highlights": [
-                "Developed an AI system for processing, organizing, and querying personal notes using Retrieval-Augmented Generation (RAG).",
-                "Transformed unstructured text notes into a structured, searchable knowledge base with generative AI.",
-                "Built a persistent ChromaDB vector database for efficient semantic search and information retrieval.",
-                "Implemented RAG with Gemini 2.5 for coherent answer generation from notes.",
-                "Used LoRA fine-tuning to enhance model performance on domain-specific note content."
+                "Developed an AI system for organizing and querying personal notes using Retrieval-Augmented Generation (RAG) and a Streamlit interface.",
+                "Built a persistent ChromaDB knowledge base with Sentence Transformers embeddings for semantic search, using LiteLLM/Gemini to generate answers from retrieved notes.",
+                "Implemented a quantized PyTorch/PEFT LoRA fine-tuning pipeline for DeepSeek-R1-Distill-Qwen-1.5B on note-derived training data."
             ]
+        },
+        {
+            "name": "AI Budget Agent Web App",
+            "github": "https://github.com/Integer-Conversion-Error/Budg-It",
+            "highlights": [
+                "Developed an AI-driven budgeting tool using Gemini 2.0 and Python to assist users in managing financial scenarios.",
+                "Implemented receipt parsing with OCR to automatically extract and categorize expenses.",
+                "Designed an intuitive web interface for seamless user interaction and financial tracking.",
+                "Integrated data visualization to provide users with clear insights into their spending habits."
+            ]
+        },
+        {
+            "name": "Hugging-Stocks: Stock Market Analysis Tools",
+            "highlights": [
+                "Developed Python tools applying ML for stock market insights, exploring sentiment analysis, time series modeling, and external data integration.",
+                "Implemented sentiment analysis (NLP on news/GDELT) and Hidden Markov Models (HMMs) for time series analysis to identify market states/patterns.",
+                "Analyzed stock analyst price predictions to identify trends and assess potential correlations with market movements.",
+                "Demonstrated skills in Python, Machine Learning (ML), Natural Language Processing (NLP), Time Series Analysis, and handling diverse financial data sources."
+            ],
+            "status": "Private project"
         }
     ],
     "soft_skills": [
